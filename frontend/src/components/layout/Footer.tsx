@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
@@ -9,12 +8,6 @@ export default function Footer() {
   const t = useTranslations("Footer");
   const nav = useTranslations("Navbar");
   const categories = useTranslations("Categories");
-
-  const [year, setYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
 
   const quickLinks = [
     { label: nav("home"), href: "/" },
@@ -51,7 +44,6 @@ export default function Footer() {
     <footer className="bg-primary px-5 pb-6 pt-16 text-white lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
           <div>
             <Link
               href="/"
@@ -69,7 +61,6 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">
               {t("quickLinks")}
@@ -89,7 +80,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Shop Categories */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">
               {t("categories")}
@@ -109,7 +99,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">
               {t("contact")}
@@ -128,10 +117,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright */}
         <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center sm:flex-row sm:text-start">
           <p className="text-xs text-white/50">
-            © {year ?? ""} MIZAN. {t("copyright")}
+            © 2026 MIZAN. {t("copyright")}
           </p>
 
           <p className="text-xs text-white/50">
