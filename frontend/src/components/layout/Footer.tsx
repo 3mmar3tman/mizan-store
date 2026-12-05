@@ -1,0 +1,144 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+
+export default function Footer() {
+  const t = useTranslations("Footer");
+  const nav = useTranslations("Navbar");
+  const categories = useTranslations("Categories");
+
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
+  const quickLinks = [
+    { label: nav("home"), href: "/" },
+    { label: nav("shop"), href: "/products" },
+    { label: nav("about"), href: "/about" },
+    { label: nav("contact"), href: "/contact" },
+  ];
+
+  const shopLinks = [
+    {
+      label: categories("coffee"),
+      href: {
+        pathname: "/products" as const,
+        query: { category: "coffee" },
+      },
+    },
+    {
+      label: categories("matcha"),
+      href: {
+        pathname: "/products" as const,
+        query: { category: "matcha" },
+      },
+    },
+    {
+      label: categories("equipment"),
+      href: {
+        pathname: "/products" as const,
+        query: { category: "equipment" },
+      },
+    },
+  ];
+
+  return (
+    <footer className="bg-primary px-5 pb-6 pt-16 text-white lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+          <div>
+            <Link
+              href="/"
+              className="text-3xl font-bold tracking-[0.2em]"
+            >
+              MIZAN
+            </Link>
+
+            <p className="mt-5 max-w-xs text-sm leading-7 text-white/65">
+              {t("description")}
+            </p>
+
+            <p className="mt-5 text-xs font-medium tracking-widest text-secondary">
+              {t("tagline")}
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider">
+              {t("quickLinks")}
+            </h3>
+
+            <ul className="mt-6 space-y-4">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/65 transition hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Shop Categories */}
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider">
+              {t("categories")}
+            </h3>
+
+            <ul className="mt-6 space-y-4">
+              {shopLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/65 transition hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider">
+              {t("contact")}
+            </h3>
+
+            <div className="mt-6 space-y-4 text-sm text-white/65">
+              <p>{t("contactDescription")}</p>
+
+              <Link
+                href="/contact"
+                className="inline-block text-white underline underline-offset-4 transition hover:text-secondary"
+              >
+                {t("contactButton")}
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center sm:flex-row sm:text-start">
+          <p className="text-xs text-white/50">
+            © {year ?? ""} MIZAN. {t("copyright")}
+          </p>
+
+          <p className="text-xs text-white/50">
+            {t("madeFor")}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

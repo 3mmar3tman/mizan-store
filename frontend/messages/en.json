@@ -1,0 +1,56 @@
+
+{
+  "Navbar": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart"
+  },
+  "Hero": {
+    "subtitle": "DISCOVER THE ART OF COFFEE",
+    "title": "Find Your Perfect Blend.",
+    "description": "Explore specialty coffee, premium matcha, and everything you need to make every cup special.",
+    "shop": "Shop Collection",
+    "matcha": "Explore Matcha"
+  },
+  "Categories": {
+    "subtitle": "EXPLORE MIZAN",
+    "title": "Find Your Favorite",
+    "description": "From carefully selected coffee beans to premium matcha and brewing essentials, find everything you need in one place.",
+    "coffee": "Specialty Coffee",
+    "coffeeDescription": "Discover your daily coffee ritual.",
+    "matcha": "Premium Matcha",
+    "matchaDescription": "A perfect balance in every sip.",
+    "equipment": "Coffee Equipment",
+    "equipmentDescription": "Everything you need to brew better.",
+    "explore": "Explore Collection"
+  },
+  "FeaturedProducts": {
+    "subtitle": "CAREFULLY SELECTED",
+    "title": "Featured Products",
+    "description": "Explore our selection of specialty coffee, premium matcha, and brewing essentials.",
+    "viewAll": "View All Products",
+    "discover": "Discover Your Next Favorite",
+    "emptyDescription": "Our carefully curated collection is waiting for you.",
+    "explore": "Explore Products"
+  },
+  "About": {
+    "subtitle": "OUR STORY",
+    "title": "More Than Coffee. A Daily Ritual.",
+    "description": "At MIZAN, we believe that the perfect cup starts with quality, balance, and attention to detail. We bring together carefully selected specialty coffee, premium matcha, and essential brewing tools to make every moment special.",
+    "secondDescription": "Whether you are starting your morning or taking a moment to slow down, MIZAN is here to make your daily ritual better.",
+    "button": "Discover Our Story"
+  },
+  "Footer": {
+    "description": "Discover the art of better coffee and matcha. Carefully selected products for your everyday ritual.",
+    "quickLinks": "Quick Links",
+    "categories": "Shop Categories",
+    "contact": "Get In Touch",
+    "contactDescription": "We would love to hear from you.",
+    "contactButton": "Contact Our Team",
+    "tagline": "QUALITY IN EVERY CUP",
+    "copyright": "All rights reserved.",
+    "madeFor": "Made for coffee lovers."
+  }
+}

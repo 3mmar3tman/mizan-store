@@ -1,0 +1,119 @@
+
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import {
+  Link,
+  usePathname,
+  useRouter,
+} from "@/i18n/navigation";
+
+export default function Navbar() {
+  const t = useTranslations("Navbar");
+  const locale = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const switchLanguage = () => {
+    const nextLocale = locale === "en" ? "ar" : "en";
+
+    router.replace(pathname, {
+      locale: nextLocale,
+    });
+  };
+
+  const navLinks = [
+    { label: t("home"), href: "/" },
+    { label: t("shop"), href: "/products" },
+    { label: t("about"), href: "/about" },
+    { label: t("contact"), href: "/contact" },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur">
+      {/* Announcement Bar */}
+      <div className="bg-primary px-4 py-2 text-center text-xs tracking-wide text-white">
+        {locale === "ar"
+          ? "اكتشف قهوتك المفضلة — جودة صُنعت بعناية."
+          : "Discover your perfect cup — Crafted with care."}
+      </div>
+
+      {/* Main Navbar */}
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+        {/* Logo */}
+        <Link
+          href="/"
+          className="text-2xl font-bold tracking-[0.2em] text-primary"
+        >
+          MIZAN<span className="text-secondary">.</span>
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="hidden items-center gap-9 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-foreground/80 transition hover:text-secondary"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-4">
+          {/* Language Switcher */}
+          <button
+            type="button"
+            onClick={switchLanguage}
+            aria-label={
+              locale === "en"
+                ? "Switch to Arabic"
+                : "Switch to English"
+            }
+            className="rounded-full border border-border px-3 py-2 text-xs font-bold text-primary transition hover:border-secondary hover:text-secondary"
+          >
+            {locale === "en" ? "AR" : "EN"}
+          </button>
+
+          {/* Cart */}
+          <Link
+            href="/cart"
+            aria-label={t("cart")}
+            className="relative text-sm font-medium text-primary transition hover:text-secondary"
+          >
+            {t("cart")}
+            <span className="ms-1 text-secondary">0</span>
+          </Link>
+
+          {/* Mobile Menu */}
+          <details className="relative md:hidden">
+            <summary className="list-none cursor-pointer text-2xl text-primary">
+              ☰
+            </summary>
+
+            <div className="absolute inset-e-0-0 top-12 flex w-52 flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-lg">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm font-medium text-foreground transition hover:text-secondary"
+                >
+                  {link.label}
+                </Link>
+              ))}
+
+              <Link
+                href="/cart"
+                className="text-sm font-medium text-foreground transition hover:text-secondary"
+              >
+                {t("cart")}
+              </Link>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+  );
+}
