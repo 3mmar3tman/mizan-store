@@ -1,3 +1,4 @@
+
 const { z } = require("zod");
 
 const createProductSchema = z.object({
@@ -8,8 +9,6 @@ const createProductSchema = z.object({
   price: z.coerce.number().positive(),
 
   category: z.enum(["coffee", "matcha", "equipment"]),
-
-  images: z.array(z.string().url()).optional(),
 
   stock: z.coerce.number().int().min(0).optional(),
 });

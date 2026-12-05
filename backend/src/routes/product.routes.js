@@ -18,6 +18,7 @@ const {
   updateProductSchema,
 } = require("../utils/product.validation");
 
+const upload = require("../middlewares/upload.middleware");
 // Public Routes
 router.get("/", getAllProducts);
 router.get("/:id", getProductById);
@@ -27,6 +28,7 @@ router.post(
   "/",
   protect,
   authorize("admin"),
+  upload.array("images", 5),
   validate(createProductSchema),
   createProduct
 );
@@ -35,6 +37,7 @@ router.patch(
   "/:id",
   protect,
   authorize("admin"),
+  upload.array("images", 5),
   validate(updateProductSchema),
   updateProduct
 );

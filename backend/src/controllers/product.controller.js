@@ -1,7 +1,9 @@
 const Product = require("../models/product.model");
 const AppError = require("../utils/AppError");
+const uploadToCloudinary = require("../utils/uploadToCloudinary");
 
 // 1. Create Product
+
 const createProduct = async (req, res, next) => {
   try {
     const {
@@ -9,9 +11,14 @@ const createProduct = async (req, res, next) => {
       description,
       price,
       category,
-      images,
       stock,
     } = req.body;
+
+    const images = await Promise.all(
+      (req.files || []).map((file) =>
+        uploadToCloudinary(file.buffer)
+      )
+    );
 
     const product = await Product.create({
       name,
@@ -31,7 +38,6 @@ const createProduct = async (req, res, next) => {
     next(error);
   }
 };
-
 
 const getAllProducts = async (req, res, next) => {
   try {
