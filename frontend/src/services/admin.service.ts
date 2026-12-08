@@ -35,7 +35,7 @@ export type DashboardResponse = {
   recentOrders: DashboardOrder[];
 };
 export const getDashboardStats = async (): Promise<DashboardResponse> => {
-  const response = await fetch(`${API_URL}/api/dashboard`, {
+  const response = await fetch(`${API_URL}/dashboard`, {
     method: "GET",
     credentials: "include",
     cache: "no-store",

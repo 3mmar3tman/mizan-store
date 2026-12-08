@@ -92,7 +92,15 @@ const getAllProducts = async (req, res, next) => {
     }
 
     // 4. Build Filter
-    const filter = { isActive: true };
+    const filter = req.adminView
+  ? {}
+  : { isActive: true };
+
+    if (req.query.admin === "true") {
+       filter.isActive = undefined;
+    } else {
+       filter.isActive = true;
+    }
 
     if (category) {
       filter.category = category;
@@ -170,10 +178,17 @@ const getAllProducts = async (req, res, next) => {
 };
 
 // 4. Update Product
+
 const updateProduct = async (req, res, next) => {
   try {
-    const { name, description, price, category, images, stock, isActive } =
-      req.body;
+    const {
+      name,
+      description,
+      price,
+      category,
+      stock,
+      isActive,
+    } = req.body;
 
     const updatedData = {};
 
@@ -181,9 +196,27 @@ const updateProduct = async (req, res, next) => {
     if (description !== undefined) updatedData.description = description;
     if (price !== undefined) updatedData.price = price;
     if (category !== undefined) updatedData.category = category;
-    if (images !== undefined) updatedData.images = images;
     if (stock !== undefined) updatedData.stock = stock;
     if (isActive !== undefined) updatedData.isActive = isActive;
+
+    if (req.files?.length) {
+      const newImages = await Promise.all(
+        req.files.map((file) =>
+          uploadToCloudinary(file.buffer)
+        )
+      );
+
+      const existingProduct = await Product.findById(req.params.id);
+
+      if (!existingProduct) {
+        throw new AppError("Product not found", 404);
+      }
+
+      updatedData.images = [
+        ...existingProduct.images,
+        ...newImages,
+      ];
+    }
 
     const product = await Product.findByIdAndUpdate(
       req.params.id,
@@ -207,6 +240,7 @@ const updateProduct = async (req, res, next) => {
     next(error);
   }
 };
+
 
 
 

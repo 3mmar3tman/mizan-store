@@ -1,7 +1,15 @@
 
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
-import { LayoutDashboard, Package, ShoppingBag, Users, Settings, Store } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingBag,
+  Users,
+  Settings,
+  Store,
+} from "lucide-react";
 import AdminAuthGuard from "@/components/admin/AdminAuthGuard";
 
 type AdminLayoutProps = {
@@ -75,7 +83,15 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         </header>
 
         <div className="p-6 lg:p-10">
+          <Suspense
+            fallback={
+              <div className="flex min-h-[400px] items-center justify-center">
+                Verifying admin access...
+              </div>
+            }
+          >
             <AdminAuthGuard>{children}</AdminAuthGuard>
+          </Suspense>
         </div>
       </main>
     </div>

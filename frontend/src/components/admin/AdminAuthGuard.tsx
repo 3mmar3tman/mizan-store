@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter, useParams } from "next/navigation";
 import { getCurrentUser } from "@/services/auth.service";
 
 type Props = {
@@ -11,7 +11,9 @@ type Props = {
 
 export default function AdminAuthGuard({ children }: Props) {
   const router = useRouter();
-  const pathname = usePathname();
+  const params = useParams();
+  const locale = params.locale as string;
+
   const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
@@ -24,14 +26,14 @@ export default function AdminAuthGuard({ children }: Props) {
         if (!active) return;
 
         if (user.role !== "admin") {
-          router.replace(`/${pathname.split("/")[1]}/admin/login`);
+          router.replace(`/${locale}/admin/login`);
           return;
         }
 
         setAuthorized(true);
       } catch {
         if (active) {
-          router.replace(`/${pathname.split("/")[1]}/admin/login`);
+          router.replace(`/${locale}/admin/login`);
         }
       }
     };
@@ -41,7 +43,7 @@ export default function AdminAuthGuard({ children }: Props) {
     return () => {
       active = false;
     };
-  }, [pathname, router]);
+  }, [locale, router]);
 
   if (!authorized) {
     return (

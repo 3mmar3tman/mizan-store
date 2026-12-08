@@ -21,9 +21,21 @@ const {
 const upload = require("../middlewares/upload.middleware");
 // Public Routes
 router.get("/", getAllProducts);
-router.get("/:id", getProductById);
+
 
 // Admin Routes
+router.get(
+  "/admin/all",
+  protect,
+  authorize("admin"),
+  (req, res, next) => {
+    req.adminView = true;
+    next();
+  },
+  getAllProducts
+);
+router.get("/:id", getProductById);
+
 router.post(
   "/",
   protect,
