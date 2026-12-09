@@ -1,6 +1,42 @@
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
+type ApiErrorResponse = {
+  message?: string;
+  errors?: {
+    field?: string;
+    message?: string;
+  }[];
+};
+
+function getApiErrorMessage(data: unknown, fallback: string): string {
+  if (data && typeof data === "object") {
+    const errorData = data as ApiErrorResponse;
+
+    if (
+      typeof errorData.message === "string" &&
+      errorData.message.trim().length > 0
+    ) {
+      return errorData.message;
+    }
+
+    if (Array.isArray(errorData.errors)) {
+      const messages = errorData.errors
+        .map((error) => error?.message)
+        .filter(
+          (message): message is string =>
+            typeof message === "string" && message.trim().length > 0
+        );
+
+      if (messages.length > 0) {
+        return messages.join(", ");
+      }
+    }
+  }
+
+  return fallback;
+}
+
 export type ProductCategory = "coffee" | "matcha" | "equipment";
 
 export type Product = {
@@ -167,6 +203,31 @@ export async function deleteAdminProduct(
 }
 
 
+export async function createAdminProduct(
+  formData: FormData
+): Promise<{ success: boolean; message: string; product: Product }> {
+  if (!API_URL) {
+    throw new Error("API URL is not configured");
+  }
+
+  const response = await fetch(`${API_URL}/products`, {
+    method: "POST",
+    credentials: "include",
+    body: formData,
+    cache: "no-store",
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      getApiErrorMessage(data, "Failed to create product")
+    );
+  }
+
+  return data;
+}
+
 export async function updateAdminProduct(
   productId: string,
   formData: FormData
@@ -185,7 +246,9 @@ export async function updateAdminProduct(
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.message || "Failed to update product");
+    throw new Error(
+      getApiErrorMessage(data, "Failed to update product")
+    );
   }
 
   return data;
