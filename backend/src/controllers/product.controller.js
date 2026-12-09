@@ -96,12 +96,6 @@ const getAllProducts = async (req, res, next) => {
   ? {}
   : { isActive: true };
 
-    if (req.query.admin === "true") {
-       filter.isActive = undefined;
-    } else {
-       filter.isActive = true;
-    }
-
     if (category) {
       filter.category = category;
     }
