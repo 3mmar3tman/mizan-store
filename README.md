@@ -34,14 +34,71 @@ The project is organized as two independent applications in one repository:
 
 ## Screenshots
 
-No screenshots are currently committed to the repository.
+The screenshots below were captured from the running application. All image files are stored in `docs/screenshots/`.
 
-When screenshots are available, add them under a documentation folder (for example, `docs/screenshots/`) and reference them here with relative paths:
+### Storefront
 
-```md
-![MIZAN storefront](docs/screenshots/storefront.png)
-![MIZAN admin dashboard](docs/screenshots/admin-dashboard.png)
-```
+#### Home
+
+![MIZAN storefront home page with hero banner, collections, and featured products](docs/screenshots/home-page.png)
+
+### Products and Product Details
+
+#### Product Catalog
+
+![MIZAN products page with search, category filters, and product grid](docs/screenshots/products-page.png)
+
+#### Product Details
+
+![MIZAN product detail page with product image, description, and add-to-cart action](docs/screenshots/product-details.png)
+
+### Cart and Checkout
+
+#### Shopping Cart
+
+![MIZAN shopping cart with selected items, quantity controls, and order summary](docs/screenshots/cart.png)
+
+#### Order Confirmation
+
+![MIZAN order confirmation page showing a successful order and its total](docs/screenshots/success-order.png)
+
+### Customer Authentication
+
+#### Sign In
+
+![MIZAN customer login page](docs/screenshots/login-page.png)
+
+#### Create Account
+
+![MIZAN customer registration page](docs/screenshots/register-page.png)
+
+### Admin Dashboard
+
+#### Dashboard Overview
+
+![MIZAN admin dashboard with store statistics, revenue, and recent orders](docs/screenshots/admin-dashboard.png)
+
+#### Admin Sign In
+
+![MIZAN admin login page](docs/screenshots/login-admin.png)
+
+### Admin Management Pages
+
+#### Product Management
+
+![MIZAN admin products list with search, category filter, and product actions](docs/screenshots/admin-products.png)
+
+#### Add Product
+
+![MIZAN add product form with name, description, price, category, and stock fields](docs/screenshots/admi-addProducts.png)
+
+#### Customer Management
+
+![MIZAN admin customers list with search and customer summary](docs/screenshots/admin-customers.png)
+
+#### Store Settings
+
+![MIZAN admin store settings form for store details, support contacts, and stock threshold](docs/screenshots/admin-settings.png)
 
 The image files in `frontend/public/` are hero and category artwork used by the storefront, not documentation screenshots.
 
