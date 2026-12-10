@@ -34,6 +34,8 @@ export default function Navbar() {
     { label: t("shop"), href: "/products" },
     { label: t("about"), href: "/about" },
     { label: t("contact"), href: "/contact" },
+    { label: t("login"), href: "/login" },
+    { label: t("register"), href: "/register" },
   ];
 
   return (
@@ -56,7 +58,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-9 md:flex">
+        <div className="hidden items-center gap-7 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -98,12 +100,12 @@ export default function Navbar() {
           </Link>
 
           {/* Mobile Menu */}
-          <details className="relative md:hidden">
+          <details className="relative lg:hidden">
             <summary className="list-none cursor-pointer text-2xl text-primary">
               ☰
             </summary>
 
-            <div className="absolute inset-e-0-0 top-12 flex w-52 flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-lg">
+            <div className="absolute end-0 top-12 flex w-52 flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-lg">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}

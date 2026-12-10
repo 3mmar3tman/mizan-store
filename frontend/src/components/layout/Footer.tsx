@@ -24,6 +24,8 @@ export default function Footer() {
     { label: nav("shop"), href: "/products" },
     { label: nav("about"), href: "/about" },
     { label: nav("contact"), href: "/contact" },
+    { label: nav("login"), href: "/login" },
+    { label: nav("register"), href: "/register" },
   ];
 
   const shopLinks = [
@@ -132,9 +134,20 @@ export default function Footer() {
             © 2026 {storeName}. {t("copyright")}
           </p>
 
-          <p className="text-xs text-white/50">
-            {t("madeFor")}
-          </p>
+          <div className="flex items-center gap-3 text-xs text-white/50">
+            <p>{t("madeFor")}</p>
+
+            <span aria-hidden="true" className="text-white/25">
+              ·
+            </span>
+
+            <Link
+              href="/admin/login"
+              className="transition hover:text-white/80"
+            >
+              {t("adminLogin")}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
