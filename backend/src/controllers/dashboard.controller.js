@@ -1,12 +1,19 @@
 
 const Order = require("../models/order.model");
 const Product = require("../models/product.model");
+const Settings = require("../models/settings.model");
 
 const getDashboardStats = async (req, res, next) => {
   try {
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
     sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const settings = await Settings.findOne({
+      key: "store",
+    }).lean();
+
+    const lowStockThreshold = settings?.lowStockThreshold ?? 5;
 
     const [
       totalProducts,
@@ -24,7 +31,7 @@ const getDashboardStats = async (req, res, next) => {
 
       Product.countDocuments({
         isActive: true,
-        stock: { $gt: 0, $lte: 5 },
+        stock: { $gt: 0, $lte: lowStockThreshold },
       }),
 
       Product.countDocuments({

@@ -13,6 +13,7 @@ const cartRoutes = require("./routes/cart.routes");
 const orderRoutes = require("./routes/order.routes");
 const customerRoutes = require("./routes/customer.routes");
 const dashboardRoutes = require("./routes/dashboard.routes");
+const settingsRoutes = require("./routes/settings.routes");
 const {
   apiLimiter,
   authLimiter,
@@ -57,6 +58,7 @@ app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/settings", settingsRoutes);
 // Health Check
 app.get("/api/health", (req, res) => {
   res.status(200).json({

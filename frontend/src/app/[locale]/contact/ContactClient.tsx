@@ -7,10 +7,13 @@ import {
   ArrowUpRight,
   Check,
   Info,
+  Mail,
+  Phone,
   Send,
 } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
+import { usePublicSettings } from "@/lib/usePublicSettings";
 
 type FieldName = "name" | "email" | "subject" | "message";
 type FormValues = Record<FieldName, string>;
@@ -42,6 +45,12 @@ function fieldClass(hasError: boolean) {
 
 export default function ContactClient() {
   const t = useTranslations("ContactPage");
+  const settings = usePublicSettings();
+
+  const supportEmail = settings?.supportEmail?.trim() || "";
+  const supportPhone = settings?.supportPhone?.trim() || "";
+  const hasSupportChannels = Boolean(supportEmail || supportPhone);
+  const phoneHref = supportPhone.replace(/[^0-9+]/g, "");
 
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -391,6 +400,46 @@ export default function ContactClient() {
                   {t("asideNote")}
                 </p>
               </div>
+
+              {hasSupportChannels && (
+                <div className="mt-6 border-t border-border pt-6">
+                  <h3 className="text-sm font-semibold text-primary">
+                    {t("channelsTitle")}
+                  </h3>
+
+                  <p className="mt-1 text-sm leading-6 text-foreground/60">
+                    {t("channelsDescription")}
+                  </p>
+
+                  <div className="mt-4 space-y-3">
+                    {supportEmail && (
+                      <a
+                        href={`mailto:${supportEmail}`}
+                        className="flex items-center gap-3 text-sm font-medium text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary/10">
+                          <Mail size={15} aria-hidden="true" />
+                        </span>
+                        <span className="break-all" dir="ltr">
+                          {supportEmail}
+                        </span>
+                      </a>
+                    )}
+
+                    {supportPhone && (
+                      <a
+                        href={`tel:${phoneHref}`}
+                        className="flex items-center gap-3 text-sm font-medium text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary/10">
+                          <Phone size={15} aria-hidden="true" />
+                        </span>
+                        <span dir="ltr">{supportPhone}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
 
               <div className="mt-6 border-t border-border pt-6">
                 <h3 className="text-sm font-semibold text-primary">

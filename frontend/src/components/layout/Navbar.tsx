@@ -9,6 +9,7 @@ import {
   useRouter,
 } from "@/i18n/navigation";
 import { useCart } from "@/components/cart/CartProvider";
+import { usePublicSettings } from "@/lib/usePublicSettings";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
@@ -16,6 +17,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { itemCount } = useCart();
+  const settings = usePublicSettings();
+
+  const storeName = settings?.storeName?.trim() || "MIZAN";
 
   const switchLanguage = () => {
     const nextLocale = locale === "en" ? "ar" : "en";
@@ -46,9 +50,9 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="text-2xl font-bold tracking-[0.2em] text-primary"
+          className="max-w-[11rem] truncate text-2xl font-bold tracking-[0.2em] text-primary sm:max-w-none"
         >
-          MIZAN<span className="text-secondary">.</span>
+          {storeName}<span className="text-secondary">.</span>
         </Link>
 
         {/* Desktop Links */}

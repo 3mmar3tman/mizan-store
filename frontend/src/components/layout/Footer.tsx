@@ -1,13 +1,23 @@
 
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { usePublicSettings } from "@/lib/usePublicSettings";
 
 export default function Footer() {
   const t = useTranslations("Footer");
   const nav = useTranslations("Navbar");
   const categories = useTranslations("Categories");
+  const locale = useLocale();
+  const settings = usePublicSettings();
+
+  const storeName = settings?.storeName?.trim() || "MIZAN";
+  const storedDescription =
+    locale === "ar"
+      ? settings?.storeDescription?.ar
+      : settings?.storeDescription?.en;
+  const description = storedDescription?.trim() || t("description");
 
   const quickLinks = [
     { label: nav("home"), href: "/" },
@@ -47,13 +57,13 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              className="text-3xl font-bold tracking-[0.2em]"
+              className="inline-block max-w-full truncate text-3xl font-bold tracking-[0.2em]"
             >
-              MIZAN
+              {storeName}
             </Link>
 
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/65">
-              {t("description")}
+              {description}
             </p>
 
             <p className="mt-5 text-xs font-medium tracking-widest text-secondary">
@@ -119,7 +129,7 @@ export default function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center sm:flex-row sm:text-start">
           <p className="text-xs text-white/50">
-            © 2026 MIZAN. {t("copyright")}
+            © 2026 {storeName}. {t("copyright")}
           </p>
 
           <p className="text-xs text-white/50">
