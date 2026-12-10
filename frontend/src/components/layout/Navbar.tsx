@@ -2,17 +2,20 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { ShoppingBag } from "lucide-react";
 import {
   Link,
   usePathname,
   useRouter,
 } from "@/i18n/navigation";
+import { useCart } from "@/components/cart/CartProvider";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const { itemCount } = useCart();
 
   const switchLanguage = () => {
     const nextLocale = locale === "en" ? "ar" : "en";
@@ -80,11 +83,14 @@ export default function Navbar() {
           {/* Cart */}
           <Link
             href="/cart"
-            aria-label={t("cart")}
-            className="relative text-sm font-medium text-primary transition hover:text-secondary"
+            aria-label={`${t("cart")} (${itemCount})`}
+            className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium text-primary transition hover:border-secondary hover:text-secondary"
           >
-            {t("cart")}
-            <span className="ms-1 text-secondary">0</span>
+            <ShoppingBag size={17} />
+            <span className="hidden sm:inline">{t("cart")}</span>
+            <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-white">
+              {itemCount > 99 ? "99+" : itemCount}
+            </span>
           </Link>
 
           {/* Mobile Menu */}
@@ -106,9 +112,15 @@ export default function Navbar() {
 
               <Link
                 href="/cart"
-                className="text-sm font-medium text-foreground transition hover:text-secondary"
+                className="flex items-center justify-between text-sm font-medium text-foreground transition hover:text-secondary"
               >
-                {t("cart")}
+                <span className="inline-flex items-center gap-2">
+                  <ShoppingBag size={16} />
+                  {t("cart")}
+                </span>
+                <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-white">
+                  {itemCount > 99 ? "99+" : itemCount}
+                </span>
               </Link>
             </div>
           </details>

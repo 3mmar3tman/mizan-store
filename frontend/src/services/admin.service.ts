@@ -138,6 +138,50 @@ export type OrdersResponse = {
   orders: Order[];
 };
 
+export type Customer = {
+  _id: string;
+  name: string;
+  email: string;
+  isVerified: boolean;
+  profilePicture: string | null;
+  createdAt: string;
+  ordersCount: number;
+  deliveredOrders: number;
+  totalSpent: number;
+  lastOrderAt: string | null;
+};
+
+export type CustomersParams = {
+  page?: number;
+  limit?: number;
+  search?: string;
+};
+
+export type CustomersResponse = {
+  success: boolean;
+  results: number;
+  pagination: {
+    currentPage: number;
+    limit: number;
+    totalCustomers: number;
+    totalPages: number;
+  };
+  customers: Customer[];
+};
+
+export type CustomerOrder = {
+  _id: string;
+  status: OrderStatus;
+  total: number;
+  createdAt: string;
+};
+
+export type CustomerDetailsResponse = {
+  success: boolean;
+  customer: Customer;
+  orders: CustomerOrder[];
+};
+
 export const getDashboardStats = async (): Promise<DashboardResponse> => {
   const response = await fetch(`${API_URL}/dashboard`, {
     method: "GET",
@@ -245,4 +289,68 @@ export async function updateAdminOrderStatus(
   }
 
   return data.order as Order;
+}
+
+export async function getAdminCustomers(
+  params: CustomersParams = {}
+): Promise<CustomersResponse> {
+  if (!API_URL) {
+    throw new Error("API URL is not configured");
+  }
+
+  const queryParams = new URLSearchParams();
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") {
+      queryParams.set(key, String(value));
+    }
+  });
+
+  const query = queryParams.toString();
+
+  const response = await fetch(
+    `${API_URL}/customers${query ? `?${query}` : ""}`,
+    {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      getApiErrorMessage(data, "Failed to fetch customers")
+    );
+  }
+
+  return data as CustomersResponse;
+}
+
+export async function getAdminCustomerById(
+  customerId: string
+): Promise<CustomerDetailsResponse> {
+  if (!API_URL) {
+    throw new Error("API URL is not configured");
+  }
+
+  const response = await fetch(
+    `${API_URL}/customers/${customerId}`,
+    {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      getApiErrorMessage(data, "Failed to fetch customer")
+    );
+  }
+
+  return data as CustomerDetailsResponse;
 }

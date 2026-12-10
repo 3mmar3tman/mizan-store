@@ -16,6 +16,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { CartProvider } from "@/components/cart/CartProvider";
 
 import "../globals.css";
 
@@ -76,13 +77,15 @@ export default async function RootLayout({
     >
       <body className="flex min-h-full flex-col font-sans">
         <NextIntlClientProvider messages={messages}>
-          <Suspense fallback={null}>
-            <Navbar />
-          </Suspense>
+          <CartProvider>
+            <Suspense fallback={null}>
+              <Navbar />
+            </Suspense>
 
-          {children}
+            {children}
 
-          <Footer />
+            <Footer />
+          </CartProvider>
         </NextIntlClientProvider>
       </body>
     </html>

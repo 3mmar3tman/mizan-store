@@ -1,11 +1,11 @@
-
 "use client";
 
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/services/product.service";
+import AddToCartButton from "./AddToCartButton";
 
 type ProductCardProps = {
   product: Product;
@@ -33,11 +33,19 @@ export default function ProductCard({ product }: ProductCardProps) {
   ).format(product.price);
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group relative overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+      {/* Full-card link; the Add to Cart button sits above it. */}
       <Link
         href={`/products/${product._id}`}
-        className="relative block aspect-4/4.5 overflow-hidden bg-muted"
-      >
+        aria-label={
+          isArabic
+            ? `عرض تفاصيل ${product.name}`
+            : `View ${product.name} details`
+        }
+        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      />
+
+      <div className="relative aspect-4/4.5 overflow-hidden bg-muted">
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -62,19 +70,16 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
 
-        <span className="absolute bottom-4 inset-e-4 flex h-10 w-10 items-center justify-center rounded-full bg-background text-primary opacity-0 shadow-md transition group-hover:opacity-100">
+        <span className="pointer-events-none absolute bottom-4 inset-e-4 flex h-10 w-10 items-center justify-center rounded-full bg-background text-primary opacity-0 shadow-md transition group-hover:opacity-100">
           <ArrowUpRight size={18} />
         </span>
-      </Link>
+      </div>
 
       <div className="p-4 sm:p-5">
         <div className="flex min-h-20 flex-col justify-between gap-2">
-          <Link
-            href={`/products/${product._id}`}
-            className="line-clamp-1 text-base font-semibold text-primary transition hover:text-secondary sm:text-lg"
-          >
+          <h3 className="line-clamp-1 text-base font-semibold text-primary transition group-hover:text-secondary sm:text-lg">
             {product.name}
-          </Link>
+          </h3>
 
           <p className="line-clamp-2 text-xs leading-6 text-foreground/55 sm:text-sm">
             {product.description}
@@ -94,15 +99,18 @@ export default function ProductCard({ product }: ProductCardProps) {
             )}
           </div>
 
-          <Link
-            href={`/products/${product._id}`}
-            aria-label={
-              isArabic ? "عرض تفاصيل المنتج" : "View product details"
-            }
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white transition hover:bg-secondary"
-          >
-            <ShoppingBag size={17} />
-          </Link>
+          <ArrowUpRight
+            size={18}
+            aria-hidden="true"
+            className="text-primary/40 transition group-hover:text-secondary"
+          />
+        </div>
+
+        <div className="relative z-20 mt-4">
+          <AddToCartButton
+            productId={product._id}
+            stock={product.stock}
+          />
         </div>
       </div>
     </article>
