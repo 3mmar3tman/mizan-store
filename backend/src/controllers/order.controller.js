@@ -3,6 +3,11 @@ const Cart = require("../models/cart.model");
 const Product = require("../models/product.model");
 const Order = require("../models/order.model");
 const AppError = require("../utils/AppError");
+const {
+  isOrderStatus,
+  canTransition,
+} = require("../utils/orderStatus");
+const { parsePagination } = require("../utils/pagination");
 
 const checkout = async (req, res, next) => {
   const updatedProducts = [];
@@ -149,16 +154,22 @@ const getMyOrders = async (req, res, next) => {
 
 const getOrderById = async (req, res, next) => {
   try {
-    const order = await Order.findById(req.params.id);
+    const order = await Order.findById(req.params.id).populate(
+      "user",
+      "name email"
+    );
 
     if (!order) {
       return next(new AppError("Order not found", 404));
     }
 
-    // Customer can only access their own order
+    // Customer can only access their own order. `user` is populated for
+    // admin detail views, so compare the referenced id, not toString().
+    const orderUserId = order.user?._id ?? order.user;
+
     if (
       req.user.role !== "admin" &&
-      order.user.toString() !== req.user._id.toString()
+      orderUserId?.toString() !== req.user._id.toString()
     ) {
       return next(
         new AppError("You are not allowed to access this order", 403)
@@ -175,30 +186,15 @@ const getOrderById = async (req, res, next) => {
 };
 const getAllOrders = async (req, res, next) => {
   try {
-    const {
-      page = 1,
-      limit = 10,
-      status,
-      search,
-    } = req.query;
+    const { status, search } = req.query;
 
-    const pageNumber = Math.max(1, Number(page));
-    const limitNumber = Math.min(50, Math.max(1, Number(limit)));
+    const { page, limit, skip } = parsePagination(req.query);
 
     const filter = {};
 
     // Filter by order status
     if (status) {
-      const allowedStatuses = [
-        "pending",
-        "confirmed",
-        "processing",
-        "shipped",
-        "delivered",
-        "cancelled",
-      ];
-
-      if (!allowedStatuses.includes(status)) {
+      if (!isOrderStatus(status)) {
         return next(new AppError("Invalid order status", 400));
       }
 
@@ -207,21 +203,22 @@ const getAllOrders = async (req, res, next) => {
 
     // Search by Order ID
     if (search) {
-      if (!/^[0-9a-fA-F]{24}$/.test(search)) {
+      if (
+        typeof search !== "string" ||
+        !/^[0-9a-fA-F]{24}$/.test(search)
+      ) {
         return next(new AppError("Invalid Order ID", 400));
       }
 
       filter._id = search;
     }
 
-    const skip = (pageNumber - 1) * limitNumber;
-
     const [orders, totalOrders] = await Promise.all([
       Order.find(filter)
         .populate("user", "name email")
         .sort({ createdAt: -1 })
         .skip(skip)
-        .limit(limitNumber),
+        .limit(limit),
 
       Order.countDocuments(filter),
     ]);
@@ -230,10 +227,10 @@ const getAllOrders = async (req, res, next) => {
       success: true,
       results: orders.length,
       pagination: {
-        currentPage: pageNumber,
-        limit: limitNumber,
+        currentPage: page,
+        limit,
         totalOrders,
-        totalPages: Math.ceil(totalOrders / limitNumber),
+        totalPages: Math.ceil(totalOrders / limit),
       },
       orders,
     });
@@ -247,16 +244,27 @@ const updateOrderStatus = async (req, res, next) => {
   try {
     const { status } = req.body;
 
-    const allowedTransitions = {
-      pending: ["confirmed", "cancelled"],
-      confirmed: ["processing", "cancelled"],
-      processing: ["shipped", "cancelled"],
-      shipped: ["delivered", "cancelled"],
-      delivered: [],
-      cancelled: [],
-    };
+    // Cancellation is intentionally excluded from generic status updates:
+    // only the dedicated cancel endpoint may restore stock.
+    if (status === "cancelled") {
+      return next(
+        new AppError(
+          "Orders cannot be cancelled through the status endpoint",
+          400
+        )
+      );
+    }
 
-    if (!allowedTransitions[status] && status !== "pending") {
+    if (status === "pending") {
+      return next(
+        new AppError(
+          "Order status cannot be changed back to pending",
+          400
+        )
+      );
+    }
+
+    if (!isOrderStatus(status)) {
       return next(new AppError("Invalid order status", 400));
     }
 
@@ -266,7 +274,7 @@ const updateOrderStatus = async (req, res, next) => {
       return next(new AppError("Order not found", 404));
     }
 
-    if (!allowedTransitions[order.status].includes(status)) {
+    if (!canTransition(order.status, status)) {
       return next(
         new AppError(
           `Cannot change order status from ${order.status} to ${status}`,
@@ -275,13 +283,27 @@ const updateOrderStatus = async (req, res, next) => {
       );
     }
 
-    order.status = status;
-    await order.save();
+    // Only apply the change if the status is still the one we read, so a
+    // concurrent update cannot be overwritten by a stale request.
+    const updatedOrder = await Order.findOneAndUpdate(
+      { _id: order._id, status: order.status },
+      { $set: { status } },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedOrder) {
+      return next(
+        new AppError(
+          "Order status changed by another request. Please refresh and try again.",
+          409
+        )
+      );
+    }
 
     res.status(200).json({
       success: true,
       message: "Order status updated successfully",
-      order,
+      order: updatedOrder,
     });
   } catch (error) {
     next(error);

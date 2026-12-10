@@ -23,10 +23,13 @@ router.use(protect);
 // Customer routes
 router.post("/checkout",validate(checkoutSchema), checkout);
 router.get("/my-orders", getMyOrders);
-router.get("/:id", getOrderById);
 
 // Admin routes
 router.get("/", authorize("admin"), getAllOrders);
+
+// Must stay after the admin listing so "/" is not matched as an ID.
+router.get("/:id", getOrderById);
+
 router.patch(
   "/:id/status",
   authorize("admin"),
