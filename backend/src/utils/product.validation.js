@@ -13,7 +13,18 @@ const createProductSchema = z.object({
   stock: z.coerce.number().int().min(0).optional(),
 });
 
-const updateProductSchema = createProductSchema.partial();
+const booleanFromForm = z.preprocess(
+  (value) => {
+    if (value === "true") return true;
+    if (value === "false") return false;
+    return value;
+  },
+  z.boolean()
+);
+
+const updateProductSchema = createProductSchema.partial().extend({
+  isActive: booleanFromForm.optional(),
+});
 
 module.exports = {
   createProductSchema,

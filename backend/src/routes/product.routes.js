@@ -34,6 +34,18 @@ router.get(
   },
   getAllProducts
 );
+
+router.get(
+  "/admin/:id",
+  protect,
+  authorize("admin"),
+  (req, res, next) => {
+    req.adminView = true;
+    next();
+  },
+  getProductById
+);
+
 router.get("/:id", getProductById);
 
 router.post(

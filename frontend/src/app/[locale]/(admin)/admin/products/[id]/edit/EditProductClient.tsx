@@ -7,7 +7,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 
 import ProductForm from "@/components/admin/ProductForm";
 import {
-  getProductById,
+  getAdminProductById,
   updateAdminProduct,
   type Product,
 } from "@/services/product.service";
@@ -28,7 +28,7 @@ export default function EditProductPage() {
         setLoading(true);
         setError("");
 
-        const data = await getProductById(productId);
+        const data = await getAdminProductById(productId);
 
         setProduct(data);
       } catch (err) {
@@ -106,12 +106,26 @@ export default function EditProductPage() {
             Back to Products
           </Link>
 
-          <h1 className="text-2xl font-bold text-gray-900">
-            Edit Product
-          </h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-bold text-gray-900">
+              Edit Product
+            </h1>
+
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-medium ${
+                product.isActive
+                  ? "bg-green-100 text-green-700"
+                  : "bg-gray-100 text-gray-600"
+              }`}
+            >
+              {product.isActive ? "Active" : "Inactive"}
+            </span>
+          </div>
 
           <p className="mt-1 text-sm text-gray-500">
-            Update product information
+            {product.isActive
+              ? "Update product information"
+              : "This product is inactive and hidden from the public storefront."}
           </p>
         </div>
       </div>
@@ -125,6 +139,7 @@ export default function EditProductPage() {
           price: String(product.price),
           category: product.category,
           stock: String(product.stock),
+          isActive: product.isActive,
         }}
         existingImages={product.images}
         submitLabel="Save Changes"

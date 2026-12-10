@@ -145,6 +145,32 @@ export async function getProductById(
 
   return data.product as Product;
 }
+
+export async function getAdminProductById(
+  productId: string
+): Promise<Product> {
+  if (!API_URL) {
+    throw new Error("API URL is not configured");
+  }
+
+  const response = await fetch(
+    `${API_URL}/products/admin/${productId}`,
+    {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch product");
+  }
+
+  return data.product as Product;
+}
+
 export async function getAdminProducts(
   params: ProductsParams = {}
 ): Promise<ProductsResponse> {

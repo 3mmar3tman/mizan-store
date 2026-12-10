@@ -240,10 +240,13 @@ const updateProduct = async (req, res, next) => {
 
 const getProductById = async (req, res, next) => {
   try {
-    const product = await Product.findOne({
-      _id: req.params.id,
-      isActive: true,
-    });
+    const filter = { _id: req.params.id };
+
+    if (!req.adminView) {
+      filter.isActive = true;
+    }
+
+    const product = await Product.findOne(filter);
 
     if (!product) {
       return next(new AppError("Product not found", 404));

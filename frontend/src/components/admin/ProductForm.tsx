@@ -36,6 +36,7 @@ export type ProductFormValues = {
   price: string;
   category: ProductCategory;
   stock: string;
+  isActive: boolean;
 };
 
 type ProductFormProps = {
@@ -66,6 +67,9 @@ export default function ProductForm({
     initialValues?.category ?? "coffee"
   );
   const [stock, setStock] = useState(initialValues?.stock ?? "0");
+  const [isActive, setIsActive] = useState(
+    initialValues?.isActive ?? true
+  );
   const [images, setImages] = useState<File[]>([]);
   const [validationError, setValidationError] = useState("");
 
@@ -186,6 +190,10 @@ export default function ProductForm({
     formData.append("price", price);
     formData.append("category", category);
     formData.append("stock", stock);
+
+    if (mode === "edit") {
+      formData.append("isActive", isActive ? "true" : "false");
+    }
 
     images.forEach((image) => {
       formData.append("images", image);
@@ -320,6 +328,75 @@ export default function ProductForm({
           placeholder="Enter stock quantity"
         />
       </div>
+
+      {/* Status (Edit only) */}
+      {mode === "edit" && (
+        <fieldset className="space-y-3">
+          <legend className="text-sm font-medium text-gray-700">
+            Status
+          </legend>
+
+          <p className="text-xs text-gray-500">
+            Inactive products are hidden from the public storefront.
+          </p>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                isActive
+                  ? "border-[#8b6b3d] bg-[#f8f7f4]"
+                  : "border-[#e8e5dd]"
+              }`}
+            >
+              <input
+                type="radio"
+                name="isActive"
+                value="true"
+                checked={isActive}
+                onChange={() => setIsActive(true)}
+                disabled={saving}
+                className="mt-1 accent-[#8b6b3d]"
+              />
+
+              <span>
+                <span className="block text-sm font-medium text-gray-900">
+                  Active
+                </span>
+                <span className="block text-xs text-gray-500">
+                  Visible in the public storefront.
+                </span>
+              </span>
+            </label>
+
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                !isActive
+                  ? "border-[#8b6b3d] bg-[#f8f7f4]"
+                  : "border-[#e8e5dd]"
+              }`}
+            >
+              <input
+                type="radio"
+                name="isActive"
+                value="false"
+                checked={!isActive}
+                onChange={() => setIsActive(false)}
+                disabled={saving}
+                className="mt-1 accent-[#8b6b3d]"
+              />
+
+              <span>
+                <span className="block text-sm font-medium text-gray-900">
+                  Inactive
+                </span>
+                <span className="block text-xs text-gray-500">
+                  Hidden from listings and product pages.
+                </span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+      )}
 
       {/* Current Images (Edit only) */}
       {mode === "edit" && (
