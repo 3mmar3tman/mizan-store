@@ -1,8 +1,15 @@
 
+const { inspect } = require("node:util");
+
 const AppError = require("../utils/AppError");
+const {
+  redactMongoUri,
+  sanitizeError,
+} = require("../utils/redactMongoUri");
 
 const errorHandler = (err, req, res, next) => {
-  let error = err;
+  // Sanitize before classification, logging, or building the response.
+  let error = sanitizeError(err);
 
   // 1. Handle MongoDB Invalid ObjectId
   if (error.name === "CastError") {
@@ -46,35 +53,55 @@ const errorHandler = (err, req, res, next) => {
     error = new AppError(messages.join(", "), 400);
   }
 
-  // 5. Handle Invalid JWT
+  // 5. Handle MongoDB Connectivity Errors
+  if (
+    error.name === "MongooseServerSelectionError" ||
+    error.name === "MongoNetworkError" ||
+    error.name === "MongoServerSelectionError" ||
+    error.name === "MongoNotConnectedError" ||
+    error.name === "MongoServerClosedError" ||
+    /client must be connected|connection .* closed|server selection timed out/i.test(
+      error.message || ""
+    )
+  ) {
+    error = new AppError(
+      "Database unavailable. Please try again later.",
+      503
+    );
+  }
+
+  // 6. Handle Invalid JWT
   if (error.name === "JsonWebTokenError") {
     error = new AppError("Invalid token", 401);
   }
 
-  // 6. Handle Expired JWT
+  // 7. Handle Expired JWT
   if (error.name === "TokenExpiredError") {
     error = new AppError("Token expired", 401);
   }
 
-  // 7. Default Error Status
+  // 8. Default Error Status
   const statusCode = error.statusCode || 500;
   const status = error.status || "error";
 
-  // 8. Log unexpected errors
+  // 9. Log unexpected errors
   if (!error.isOperational) {
-    console.error(error);
+    // Redact at the output boundary as well as during sanitization, so a
+    // frozen/read-only error property cannot leak a connection string.
+    console.error(redactMongoUri(inspect(error, { depth: null })));
   }
 
-  // 9. Send Error Response
+  // 10. Send Error Response
   res.status(statusCode).json({
     success: false,
     status,
-    message:
+    message: redactMongoUri(
       error.isOperational || process.env.NODE_ENV !== "production"
         ? error.message
-        : "Something went wrong",
+        : "Something went wrong"
+    ),
     ...(process.env.NODE_ENV !== "production" && {
-      stack: error.stack,
+      stack: redactMongoUri(error.stack),
     }),
   });
 };
