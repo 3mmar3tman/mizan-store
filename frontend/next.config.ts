@@ -4,9 +4,24 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+const backendApiUrl = process.env.BACKEND_API_URL;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+
+  async rewrites() {
+    if (!backendApiUrl) {
+      throw new Error("BACKEND_API_URL is not configured");
+    }
+
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendApiUrl}/:path*`,
+      },
+    ];
+  },
 
   turbopack: {
     rules: {
@@ -16,6 +31,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
   images: {
     remotePatterns: [
       {
@@ -26,6 +42,5 @@ const nextConfig: NextConfig = {
     ],
   },
 };
-
 
 export default withNextIntl(nextConfig);

@@ -6,8 +6,12 @@ const cookieParser = require("cookie-parser");
 
 const errorHandler = require("./middlewares/error.middleware");
 const ensureDB = require("./middlewares/db.middleware");
+const { csrfProtection } = require("./middlewares/csrf.middleware");
 const { resolveTrustProxy } = require("./config/trustProxy");
+const { resolveAllowedOrigins } = require("./config/cors");
+const AppError = require("./utils/AppError");
 const authRoutes = require("./routes/auth.routes");
+const authLogoutRoutes = require("./routes/authLogout.routes");
 const productRoutes = require("./routes/product.routes");
 const cartRoutes = require("./routes/cart.routes");
 const orderRoutes = require("./routes/order.routes");
@@ -28,9 +32,7 @@ app.set("trust proxy", resolveTrustProxy());
 
 app.use(helmet());
 
-const allowedOrigins = [
-  process.env.CLIENT_URL || "http://localhost:3000",
-];
+const allowedOrigins = resolveAllowedOrigins();
 
 app.use(
   cors({
@@ -40,7 +42,9 @@ app.use(
         return callback(null, true);
       }
 
-      return callback(new Error("Not allowed by CORS"));
+      return callback(
+        new AppError("Origin is not allowed by CORS", 403)
+      );
     },
     credentials: true,
     methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
@@ -51,11 +55,16 @@ app.use(
 app.use(express.json());
 app.use(morgan("dev"));
 app.use(cookieParser());
+
+// Origin-based CSRF protection for cookie-authenticated mutations.
+app.use(csrfProtection({ allowedOrigins }));
+
 // Rate Limiting
 app.use("/api", apiLimiter);
 app.use("/api/auth", authLimiter);
 
 // Database-backed routes wait for a live connection before running.
+app.use("/api/auth", authLogoutRoutes);
 app.use("/api/auth", ensureDB, authRoutes);
 app.use("/api/products", ensureDB, productRoutes);
 app.use("/api/cart", ensureDB, cartRoutes);
@@ -66,6 +75,7 @@ app.use("/api/settings", ensureDB, settingsRoutes);
 
 // Health Check
 app.get("/api/health", (req, res) => {
+  res.set("Cache-Control", "no-store");
   res.status(200).json({
     success: true,
     message: "MIZAN API is running!",
@@ -74,6 +84,7 @@ app.get("/api/health", (req, res) => {
 
 // Database Readiness Check
 app.get("/api/health/ready", ensureDB, (req, res) => {
+  res.set("Cache-Control", "no-store");
   res.status(200).json({
     success: true,
     message: "MIZAN API is ready!",

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Loader2, Save } from "lucide-react";
 
 import type { ProductCategory } from "@/services/product.service";
+import { uploadProductImages } from "@/services/product.service";
 
 const MAX_IMAGES = 5;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
@@ -72,6 +73,9 @@ export default function ProductForm({
   );
   const [images, setImages] = useState<File[]>([]);
   const [validationError, setValidationError] = useState("");
+  const [uploading, setUploading] = useState(false);
+
+  const busy = saving || uploading;
 
   const handleImagesChange = (
     event: ChangeEvent<HTMLInputElement>
@@ -123,6 +127,10 @@ export default function ProductForm({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (busy) {
+      return;
+    }
 
     setValidationError("");
 
@@ -195,8 +203,25 @@ export default function ProductForm({
       formData.append("isActive", isActive ? "true" : "false");
     }
 
-    images.forEach((image) => {
-      formData.append("images", image);
+    let uploadedUrls: string[] = [];
+
+    setUploading(true);
+
+    try {
+      uploadedUrls = await uploadProductImages(images);
+    } catch (err) {
+      setValidationError(
+        err instanceof Error
+          ? err.message
+          : "Failed to upload images"
+      );
+      return;
+    } finally {
+      setUploading(false);
+    }
+
+    uploadedUrls.forEach((url) => {
+      formData.append("images", url);
     });
 
     await onSubmit(formData);
@@ -354,7 +379,7 @@ export default function ProductForm({
                 value="true"
                 checked={isActive}
                 onChange={() => setIsActive(true)}
-                disabled={saving}
+                disabled={busy}
                 className="mt-1 accent-[#8b6b3d]"
               />
 
@@ -381,7 +406,7 @@ export default function ProductForm({
                 value="false"
                 checked={!isActive}
                 onChange={() => setIsActive(false)}
-                disabled={saving}
+                disabled={busy}
                 className="mt-1 accent-[#8b6b3d]"
               />
 
@@ -438,7 +463,7 @@ export default function ProductForm({
           type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple
-          disabled={saving}
+          disabled={busy}
           onChange={handleImagesChange}
           className="w-full rounded-xl border border-[#e8e5dd] p-3 text-sm"
         />
@@ -465,10 +490,16 @@ export default function ProductForm({
 
         <button
           type="submit"
-          disabled={saving}
+          disabled={busy}
+          aria-busy={busy}
           className="inline-flex items-center gap-2 rounded-xl bg-[#8b6b3d] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#72562f] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {saving ? (
+          {uploading ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              Uploading images...
+            </>
+          ) : saving ? (
             <>
               <Loader2 size={16} className="animate-spin" />
               Saving...

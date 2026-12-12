@@ -4,20 +4,16 @@ const jwt = require("jsonwebtoken");
 
 const User = require("../models/user.model");
 const AppError = require("../utils/AppError");
+const {
+  AUTH_COOKIE_NAME,
+  buildAuthCookieOptions,
+  buildClearAuthCookieOptions,
+} = require("../config/authCookie");
 
 const {
   registerSchema,
   loginSchema,
 } = require("../utils/auth.validation");
-
-// Shared cookie settings
-const cookieOptions = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
-  path: "/",
-  maxAge: 7 * 24 * 60 * 60 * 1000,
-};
 
 const register = async (req, res, next) => {
   try {
@@ -111,7 +107,7 @@ const login = async (req, res, next) => {
       }
     );
 
-    res.cookie("token", token, cookieOptions);
+    res.cookie(AUTH_COOKIE_NAME, token, buildAuthCookieOptions());
 
     return res.status(200).json({
       success: true,
@@ -146,12 +142,10 @@ const getMe = async (req, res, next) => {
 
 const logout = async (req, res, next) => {
   try {
-    res.clearCookie("token", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-    });
+    res.clearCookie(
+      AUTH_COOKIE_NAME,
+      buildClearAuthCookieOptions()
+    );
 
     return res.status(200).json({
       success: true,

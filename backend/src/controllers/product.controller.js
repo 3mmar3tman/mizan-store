@@ -1,6 +1,14 @@
 const Product = require("../models/product.model");
 const AppError = require("../utils/AppError");
 const uploadToCloudinary = require("../utils/uploadToCloudinary");
+const {
+  MAX_PRODUCT_IMAGES,
+  assertValidProductImageUrls,
+  createProductImageUploadSignature,
+} = require("../utils/productImages");
+
+const bodyImageUrls = (req) =>
+  Array.isArray(req.body?.images) ? req.body.images : [];
 
 // 1. Create Product
 
@@ -14,11 +22,26 @@ const createProduct = async (req, res, next) => {
       stock,
     } = req.body;
 
-    const images = await Promise.all(
+    const uploadedImages = await Promise.all(
       (req.files || []).map((file) =>
         uploadToCloudinary(file.buffer)
       )
     );
+
+    const providedImages = bodyImageUrls(req);
+
+    // Validation already checks these, but enforce again here so the
+    // controller remains safe if it is ever called without the middleware.
+    assertValidProductImageUrls(providedImages);
+
+    const images = [...uploadedImages, ...providedImages];
+
+    if (images.length > MAX_PRODUCT_IMAGES) {
+      throw new AppError(
+        `A product can have at most ${MAX_PRODUCT_IMAGES} images`,
+        400
+      );
+    }
 
     const product = await Product.create({
       name,
@@ -193,23 +216,39 @@ const updateProduct = async (req, res, next) => {
     if (stock !== undefined) updatedData.stock = stock;
     if (isActive !== undefined) updatedData.isActive = isActive;
 
-    if (req.files?.length) {
-      const newImages = await Promise.all(
-        req.files.map((file) =>
-          uploadToCloudinary(file.buffer)
-        )
-      );
+    const providedImages = bodyImageUrls(req);
+    const hasNewImages =
+      Boolean(req.files?.length) || providedImages.length > 0;
 
+    if (hasNewImages) {
       const existingProduct = await Product.findById(req.params.id);
 
       if (!existingProduct) {
         throw new AppError("Product not found", 404);
       }
 
-      updatedData.images = [
+      assertValidProductImageUrls(providedImages);
+
+      const uploadedImages = await Promise.all(
+        (req.files || []).map((file) =>
+          uploadToCloudinary(file.buffer)
+        )
+      );
+
+      const images = [
         ...existingProduct.images,
-        ...newImages,
+        ...uploadedImages,
+        ...providedImages,
       ];
+
+      if (images.length > MAX_PRODUCT_IMAGES) {
+        throw new AppError(
+          `A product can have at most ${MAX_PRODUCT_IMAGES} images`,
+          400
+        );
+      }
+
+      updatedData.images = images;
     }
 
     const product = await Product.findByIdAndUpdate(
@@ -284,10 +323,23 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
+// 6. Admin Image Upload Signature
+const getUploadSignature = (req, res, next) => {
+  try {
+    res.status(200).json({
+      success: true,
+      ...createProductImageUploadSignature(),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createProduct,
   getAllProducts,
   getProductById,
   updateProduct,
   deleteProduct,
+  getUploadSignature,
 };

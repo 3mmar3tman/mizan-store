@@ -176,6 +176,7 @@ The image files in `frontend/public/` are hero and category artwork used by the 
 - Node.js
 - [Express](https://expressjs.com/) 5.3.0
 - [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/) 9.13.2
+- [Upstash Redis](https://upstash.com/) over its REST API for shared rate-limit counters
 - JSON Web Tokens (`jsonwebtoken` 9)
 - `bcryptjs` 3 for password hashing
 - [Zod](https://zod.dev/) 4.6.7 for request validation
@@ -289,13 +290,17 @@ Environment files are gitignored. Use the safe placeholders below and never comm
 | Variable | Required | Description |
 | --- | --- | --- |
 | `PORT` | No | API port. Defaults to `5000`. |
-| `NODE_ENV` | No | Runtime environment (`development` or `production`). Controls secure cookies, error detail, and auth rate-limit thresholds. |
-| `CLIENT_URL` | No | Allowed frontend origin for CORS. Defaults to `http://localhost:3000`. |
+| `NODE_ENV` | No | Runtime environment (`development` or `production`). Controls secure cookies, error detail, production rate-limit requirements, and auth rate-limit thresholds. |
+| `CLIENT_URL` | No | Exact frontend origin allowed by CORS and the CSRF origin check. Defaults to `http://localhost:3000`. Accepts a comma-separated list of exact origins (no wildcards). |
+| `TRUST_PROXY` | No | Numeric proxy hop count. Defaults to `1` in production/Vercel and `false` locally. Do not use `true`. |
 | `MONGO_URI` | Yes | MongoDB connection string used by Mongoose. |
 | `JWT_SECRET` | Yes | Secret used to sign and verify JWTs (HS256). |
 | `CLOUDINARY_CLOUD_NAME` | Yes* | Cloudinary cloud name. Required for product image uploads. |
-| `CLOUDINARY_API_KEY` | Yes* | Cloudinary API key. Required for product image uploads. |
-| `CLOUDINARY_API_SECRET` | Yes* | Cloudinary API secret. Required for product image uploads. |
+| `CLOUDINARY_API_KEY` | Yes* | Cloudinary API key. Used by the admin signature endpoint and legacy server uploads. |
+| `CLOUDINARY_API_SECRET` | Yes* | Cloudinary API secret. It is never sent to the browser. |
+| `UPSTASH_REDIS_REST_URL` | Production | Upstash Redis REST URL for shared rate-limit counters. `KV_REST_API_URL` is accepted as a fallback alias. |
+| `UPSTASH_REDIS_REST_TOKEN` | Production | Upstash Redis REST token. `KV_REST_API_TOKEN` is accepted as a fallback alias. |
+| `RATE_LIMIT_STORE` | No | `redis` or `memory`. In production, Redis is required unless `memory` is set explicitly for a single-instance deployment. |
 
 \* Authentication, catalog, cart, orders, customers, dashboard, and settings work without Cloudinary, but product image upload will fail until Cloudinary is configured.
 
@@ -305,11 +310,15 @@ Safe example:
 PORT=5000
 NODE_ENV=development
 CLIENT_URL=http://localhost:3000
+TRUST_PROXY=false
 MONGO_URI=mongodb://localhost:27017/mizan
 JWT_SECRET=replace-with-a-long-random-secret
 CLOUDINARY_CLOUD_NAME=your-cloud-name
 CLOUDINARY_API_KEY=your-api-key
 CLOUDINARY_API_SECRET=your-api-secret
+# Needed in production:
+# UPSTASH_REDIS_REST_URL=https://your-instance.upstash.io
+# UPSTASH_REDIS_REST_TOKEN=replace-with-your-token
 ```
 
 ### Frontend (`frontend/.env.local`)

@@ -7,6 +7,7 @@ const {
   getProductById,
   updateProduct,
   deleteProduct,
+  getUploadSignature,
 } = require("../controllers/product.controller");
 
 const { protect } = require("../middlewares/auth.middleware");
@@ -47,6 +48,13 @@ router.get(
 );
 
 router.get("/:id", getProductById);
+
+router.post(
+  "/admin/upload-signature",
+  protect,
+  authorize("admin"),
+  getUploadSignature
+);
 
 router.post(
   "/",
