@@ -34,6 +34,11 @@ app.use(helmet());
 
 const allowedOrigins = resolveAllowedOrigins();
 
+console.log("[CORS DEBUG]", {
+  clientUrl: process.env.CLIENT_URL,
+  allowedOrigins,
+});
+
 app.use(
   cors({
     origin: (origin, callback) => {
