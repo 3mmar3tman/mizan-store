@@ -266,7 +266,6 @@ export type ProductUploadSignature = {
   signature: string;
   folder: string;
   allowedFormats: string;
-  maxFileSize: number;
   uploadUrl: string;
 };
 
@@ -314,8 +313,6 @@ function isProductUploadSignature(
     signature.signature.length > 0 &&
     signature.folder === "mizan/products" &&
     typeof signature.allowedFormats === "string" &&
-    typeof signature.maxFileSize === "number" &&
-    Number.isFinite(signature.maxFileSize) &&
     typeof signature.uploadUrl === "string" &&
     signature.uploadUrl.startsWith(CLOUDINARY_UPLOAD_ORIGIN)
   );
@@ -375,7 +372,6 @@ export async function uploadProductImages(
     body.append("signature", signature.signature);
     body.append("folder", signature.folder);
     body.append("allowed_formats", signature.allowedFormats);
-    body.append("max_file_size", String(signature.maxFileSize));
 
     let response: Response;
 

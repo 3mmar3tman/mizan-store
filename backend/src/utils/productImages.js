@@ -136,12 +136,8 @@ const getCloudinaryImageConfig = (env = process.env) => {
 };
 
 /**
- * Build a short-lived signature that lets an authenticated admin upload a
- * product image directly from the browser to Cloudinary.
- *
- * The folder, allowed formats, and size limit are part of the signed payload,
- * so the browser cannot redirect uploads to another folder or remove the
- * restrictions. The API secret never leaves the server.
+ * The folder and allowed formats are part of the signed payload.
+ * The API secret never leaves the server.
  */
 const createProductImageUploadSignature = ({
   now = Date.now(),
@@ -153,7 +149,6 @@ const createProductImageUploadSignature = ({
   const signedParams = {
     folder: PRODUCT_IMAGE_FOLDER,
     allowed_formats: PRODUCT_IMAGE_FORMATS,
-    max_file_size: MAX_PRODUCT_IMAGE_BYTES,
     timestamp,
   };
 
@@ -167,7 +162,6 @@ const createProductImageUploadSignature = ({
     ),
     folder: signedParams.folder,
     allowedFormats: signedParams.allowed_formats,
-    maxFileSize: signedParams.max_file_size,
     uploadUrl: `https://api.cloudinary.com/v1_1/${encodeURIComponent(
       cloudName
     )}/image/upload`,

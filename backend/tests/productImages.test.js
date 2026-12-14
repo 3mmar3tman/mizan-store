@@ -99,7 +99,7 @@ test("normalizes repeated fields, JSON arrays, and empty values", () => {
   );
 });
 
-test("builds a signature that pins the folder, formats, and size limit", () => {
+test("builds a signature that pins the folder and formats", () => {
   const env = {
     CLOUDINARY_CLOUD_NAME: CLOUD_NAME,
     CLOUDINARY_API_KEY: "test-key",
@@ -114,7 +114,7 @@ test("builds a signature that pins the folder, formats, and size limit", () => {
   assert.equal(signature.timestamp, 1_700_000_000);
   assert.equal(signature.folder, PRODUCT_IMAGE_FOLDER);
   assert.equal(signature.allowedFormats, PRODUCT_IMAGE_FORMATS);
-  assert.equal(signature.maxFileSize, MAX_PRODUCT_IMAGE_BYTES);
+  assert.equal(signature.maxFileSize, undefined);
   assert.equal(
     signature.uploadUrl,
     `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`
@@ -124,7 +124,6 @@ test("builds a signature that pins the folder, formats, and size limit", () => {
     {
       folder: PRODUCT_IMAGE_FOLDER,
       allowed_formats: PRODUCT_IMAGE_FORMATS,
-      max_file_size: MAX_PRODUCT_IMAGE_BYTES,
       timestamp: 1_700_000_000,
     },
     "test-secret"
