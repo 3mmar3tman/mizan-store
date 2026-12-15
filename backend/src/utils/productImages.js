@@ -124,9 +124,8 @@ const assertValidProductImageUrls = (urls, options) => {
 };
 
 const getCloudinaryImageConfig = (env = process.env) => {
-  const cloudName = env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = env.CLOUDINARY_API_KEY;
-  const apiSecret = env.CLOUDINARY_API_SECRET;
+  const { cloudName, apiKey, apiSecret } =
+    cloudinary.resolveCloudinaryCredentials(env);
 
   if (!cloudName || !apiKey || !apiSecret) {
     throw new AppError("Image uploads are not configured", 503);

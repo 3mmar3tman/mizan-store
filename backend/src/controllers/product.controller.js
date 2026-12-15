@@ -326,6 +326,7 @@ const deleteProduct = async (req, res, next) => {
 // 6. Admin Image Upload Signature
 const getUploadSignature = (req, res, next) => {
   try {
+    res.set("Cache-Control", "no-store");
     res.status(200).json({
       success: true,
       ...createProductImageUploadSignature(),

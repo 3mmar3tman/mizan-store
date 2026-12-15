@@ -133,20 +133,78 @@ test("builds a signature that pins the folder and formats", () => {
   assert.equal(signature.apiSecret, undefined);
 });
 
-test("refuses to sign when Cloudinary is not configured", () => {
-  assert.throws(
-    () =>
-      createProductImageUploadSignature({
-        env: {
-          CLOUDINARY_CLOUD_NAME: CLOUD_NAME,
-        },
-      }),
-    (error) => {
-      assert.equal(error.statusCode, 503);
-      assert.match(error.message, /not configured/);
-      return true;
-    }
+test("trims surrounding whitespace and newlines from Cloudinary credentials", () => {
+  const env = {
+    CLOUDINARY_CLOUD_NAME: `  ${CLOUD_NAME}\n`,
+    CLOUDINARY_API_KEY: "\ttest-key\r\n",
+    CLOUDINARY_API_SECRET: " test-secret\n ",
+  };
+  const now = 1_700_000_000_000;
+
+  assert.deepEqual(cloudinary.resolveCloudinaryCredentials(env), {
+    cloudName: CLOUD_NAME,
+    apiKey: "test-key",
+    apiSecret: "test-secret",
+  });
+
+  const signature = createProductImageUploadSignature({ now, env });
+
+  assert.equal(signature.cloudName, CLOUD_NAME);
+  assert.equal(signature.apiKey, "test-key");
+  assert.equal(
+    signature.uploadUrl,
+    `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`
   );
+
+  const expectedSignature = cloudinary.utils.api_sign_request(
+    {
+      folder: PRODUCT_IMAGE_FOLDER,
+      allowed_formats: PRODUCT_IMAGE_FORMATS,
+      timestamp: 1_700_000_000,
+    },
+    "test-secret"
+  );
+
+  assert.equal(signature.signature, expectedSignature);
+});
+
+test("refuses to sign when Cloudinary is not configured or has invalid credentials", () => {
+  const invalidEnvs = [
+    {
+      CLOUDINARY_CLOUD_NAME: CLOUD_NAME,
+    },
+    {
+      CLOUDINARY_CLOUD_NAME: "   \n\t ",
+      CLOUDINARY_API_KEY: "test-key",
+      CLOUDINARY_API_SECRET: "test-secret",
+    },
+    {
+      CLOUDINARY_CLOUD_NAME: CLOUD_NAME,
+      CLOUDINARY_API_KEY: "\r\n ",
+      CLOUDINARY_API_SECRET: "test-secret",
+    },
+    {
+      CLOUDINARY_CLOUD_NAME: CLOUD_NAME,
+      CLOUDINARY_API_KEY: "test-key",
+      CLOUDINARY_API_SECRET: "  \n  ",
+    },
+    {
+      CLOUDINARY_CLOUD_NAME: CLOUD_NAME,
+      CLOUDINARY_API_KEY: 12345,
+      CLOUDINARY_API_SECRET: "test-secret",
+    },
+  ];
+
+  for (const env of invalidEnvs) {
+    assert.throws(
+      () => createProductImageUploadSignature({ env }),
+      (error) => {
+        assert.equal(error.statusCode, 503);
+        assert.match(error.message, /not configured/);
+        return true;
+      }
+    );
+  }
 });
 
 test("product validation accepts up to five Cloudinary URLs", () => {
