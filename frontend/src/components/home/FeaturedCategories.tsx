@@ -6,15 +6,15 @@ import { Link } from "@/i18n/navigation";
 const categories = [
   {
     id: "coffee",
-    image: "/categories/coffee1.jpg",
+    image: "/categories/Coffee1.jpg",
   },
   {
     id: "matcha",
-    image: "/categories/matcha.jpg",
+    image: "/categories/Matcha.jpg",
   },
   {
     id: "equipment",
-    image: "/categories/equipment.jpg",
+    image: "/categories/Equipment.jpg",
   },
 ] as const;
 
