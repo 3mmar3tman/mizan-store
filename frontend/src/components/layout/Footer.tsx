@@ -2,7 +2,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
+import LogoutButton from "@/components/auth/LogoutButton";
 import { usePublicSettings } from "@/lib/usePublicSettings";
 
 export default function Footer() {
@@ -10,6 +12,8 @@ export default function Footer() {
   const nav = useTranslations("Navbar");
   const categories = useTranslations("Categories");
   const locale = useLocale();
+  const pathname = usePathname();
+  const { user, loading: authLoading } = useAuth();
   const settings = usePublicSettings();
 
   const storeName = settings?.storeName?.trim() || "MIZAN";
@@ -24,9 +28,14 @@ export default function Footer() {
     { label: nav("shop"), href: "/products" },
     { label: nav("about"), href: "/about" },
     { label: nav("contact"), href: "/contact" },
-    { label: nav("login"), href: "/login" },
-    { label: nav("register"), href: "/register" },
   ];
+
+  if (!authLoading && !user) {
+    quickLinks.push(
+      { label: nav("login"), href: "/login" },
+      { label: nav("register"), href: "/register" }
+    );
+  }
 
   const shopLinks = [
     {
@@ -51,6 +60,14 @@ export default function Footer() {
       },
     },
   ];
+
+  const isAdminDashboard =
+    pathname === "/admin" ||
+    (pathname.startsWith("/admin/") && pathname !== "/admin/login");
+
+  if (isAdminDashboard) {
+    return null;
+  }
 
   return (
     <footer className="bg-primary px-5 pb-6 pt-16 text-white lg:px-8">
@@ -89,6 +106,15 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+
+              {user && (
+                <li>
+                  <LogoutButton
+                    redirectTo="/"
+                    className="flex items-center gap-2 text-sm text-white/65 transition hover:text-white"
+                  />
+                </li>
+              )}
             </ul>
           </div>
 

@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { useAuth } from "@/components/auth/AuthProvider";
 import { useCart } from "@/components/cart/CartProvider";
 import {
   AuthApiError,
@@ -25,6 +26,7 @@ type FieldErrors = Partial<Record<"email" | "password", string>>;
 export default function LoginClient() {
   const t = useTranslations("LoginPage");
   const router = useRouter();
+  const { setUser } = useAuth();
   const { refresh } = useCart();
 
   const [email, setEmail] = useState("");
@@ -138,6 +140,7 @@ export default function LoginClient() {
 
       const data = await loginCustomer(email.trim(), password);
 
+      setUser(data.user);
       await refresh();
 
       router.replace(

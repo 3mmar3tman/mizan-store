@@ -143,7 +143,7 @@ function getApiFieldErrors(data: unknown): Record<string, string> {
 }
 
 async function postAuth(
-  path: "/auth/register" | "/auth/login",
+  path: "/auth/register" | "/auth/login" | "/auth/logout",
   payload: Record<string, string>
 ): Promise<unknown> {
   if (!API_URL) {
@@ -215,4 +215,8 @@ export async function loginCustomer(
   });
 
   return data as LoginResponse;
+}
+
+export async function logoutUser(): Promise<void> {
+  await postAuth("/auth/logout", {});
 }

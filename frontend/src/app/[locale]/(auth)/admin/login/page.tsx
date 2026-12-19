@@ -4,10 +4,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LockKeyhole, Mail, Store } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { loginAdmin } from "@/services/auth.service";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const { setUser } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +23,8 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      await loginAdmin(email.trim(), password);
+      const data = await loginAdmin(email.trim(), password);
+      setUser(data.user);
       router.replace("/en/admin/products");
       router.refresh();
     } catch (err) {

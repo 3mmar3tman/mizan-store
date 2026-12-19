@@ -8,6 +8,8 @@ import {
   usePathname,
   useRouter,
 } from "@/i18n/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
+import LogoutButton from "@/components/auth/LogoutButton";
 import { useCart } from "@/components/cart/CartProvider";
 import { usePublicSettings } from "@/lib/usePublicSettings";
 
@@ -16,6 +18,7 @@ export default function Navbar() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
   const { itemCount } = useCart();
   const settings = usePublicSettings();
 
@@ -34,9 +37,22 @@ export default function Navbar() {
     { label: t("shop"), href: "/products" },
     { label: t("about"), href: "/about" },
     { label: t("contact"), href: "/contact" },
-    { label: t("login"), href: "/login" },
-    { label: t("register"), href: "/register" },
   ];
+
+  if (!authLoading && !user) {
+    navLinks.push(
+      { label: t("login"), href: "/login" },
+      { label: t("register"), href: "/register" }
+    );
+  }
+
+  const isAdminDashboard =
+    pathname === "/admin" ||
+    (pathname.startsWith("/admin/") && pathname !== "/admin/login");
+
+  if (isAdminDashboard) {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur">
@@ -68,6 +84,13 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+
+          {user && (
+            <LogoutButton
+              redirectTo="/"
+              className="flex items-center gap-2 text-sm font-medium text-foreground/80 transition hover:text-secondary"
+            />
+          )}
         </div>
 
         {/* Actions */}
@@ -115,6 +138,13 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
+
+              {user && (
+                <LogoutButton
+                  redirectTo="/"
+                  className="flex w-full items-center gap-2 text-sm font-medium text-foreground transition hover:text-secondary"
+                />
+              )}
 
               <Link
                 href="/cart"

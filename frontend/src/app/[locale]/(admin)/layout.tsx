@@ -11,6 +11,7 @@ import {
   Store,
 } from "lucide-react";
 import AdminAuthGuard from "@/components/admin/AdminAuthGuard";
+import LogoutButton from "@/components/auth/LogoutButton";
 
 type AdminLayoutProps = {
   children: ReactNode;
@@ -60,13 +61,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         </nav>
 
         <div className="border-t border-[#e8e5dd] p-5">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm text-gray-500 transition hover:text-[#344536]"
-          >
-            <Store size={17} />
-            Back to Store
-          </Link>
+          <LogoutButton
+            redirectTo="/admin/login"
+            className="flex w-full items-center gap-2 text-sm text-gray-500 transition hover:text-[#344536]"
+          />
         </div>
       </aside>
 

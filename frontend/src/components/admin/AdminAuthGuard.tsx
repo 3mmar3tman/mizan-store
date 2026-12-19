@@ -1,9 +1,9 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
-import { getCurrentUser } from "@/services/auth.service";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 type Props = {
   children: React.ReactNode;
@@ -14,38 +14,15 @@ export default function AdminAuthGuard({ children }: Props) {
   const params = useParams();
   const locale = params.locale as string;
 
-  const [authorized, setAuthorized] = useState(false);
+  const { user, loading } = useAuth();
 
   useEffect(() => {
-    let active = true;
+    if (!loading && user?.role !== "admin") {
+      router.replace(`/${locale}/admin/login`);
+    }
+  }, [locale, loading, router, user]);
 
-    const checkAdmin = async () => {
-      try {
-        const user = await getCurrentUser();
-
-        if (!active) return;
-
-        if (user.role !== "admin") {
-          router.replace(`/${locale}/admin/login`);
-          return;
-        }
-
-        setAuthorized(true);
-      } catch {
-        if (active) {
-          router.replace(`/${locale}/admin/login`);
-        }
-      }
-    };
-
-    checkAdmin();
-
-    return () => {
-      active = false;
-    };
-  }, [locale, router]);
-
-  if (!authorized) {
+  if (loading || user?.role !== "admin") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4]">
         <div className="text-center">
