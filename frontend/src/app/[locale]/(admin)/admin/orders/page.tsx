@@ -123,22 +123,22 @@ export default function AdminOrdersPage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="flex items-center gap-2 rounded-xl border border-[#e8e5dd] px-3 py-2">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-[#e8e5dd] px-3 py-2 sm:w-auto">
               <Search size={17} className="text-gray-400" />
               <input
                 type="text"
                 placeholder="Search by order ID..."
                 value={search}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                className="w-full bg-transparent text-sm outline-none sm:w-56"
+                className="w-full min-w-0 bg-transparent text-base outline-none sm:w-56 sm:text-sm"
               />
             </div>
 
             <select
               value={status}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className="rounded-xl border border-[#e8e5dd] bg-white px-4 py-2 text-sm text-gray-600 outline-none"
+              className="w-full max-w-full rounded-xl border border-[#e8e5dd] bg-white px-4 py-2 text-base text-gray-600 outline-none sm:w-auto sm:text-sm"
             >
               {ORDER_STATUS_OPTIONS.map((option) => (
                 <option
@@ -176,8 +176,8 @@ export default function AdminOrdersPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[700px] text-left">
+          <div className="max-w-full overflow-x-auto">
+            <table className="w-full min-w-[700px] text-start">
               <thead className="border-b border-[#e8e5dd] bg-[#fafaf8]">
                 <tr className="text-sm text-gray-500">
                   <th className="p-4">Order</th>
@@ -206,10 +206,10 @@ export default function AdminOrdersPage() {
                         #{order._id.slice(-7).toUpperCase()}
                       </td>
                       <td className="p-4">
-                        <p className="font-medium">
+                        <p className="break-words font-medium">
                           {order.user?.name ?? "Unknown customer"}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="break-all text-xs text-gray-500" dir="ltr">
                           {order.user?.email ?? "—"}
                         </p>
                       </td>
@@ -259,7 +259,7 @@ export default function AdminOrdersPage() {
                 disabled={page <= 1}
                 className="inline-flex items-center gap-1 rounded-lg border border-[#e8e5dd] px-3 py-2 text-sm text-gray-600 transition hover:bg-[#f2f3ed] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={16} className="rtl:rotate-180" />
                 Previous
               </button>
 
@@ -275,7 +275,7 @@ export default function AdminOrdersPage() {
                 className="inline-flex items-center gap-1 rounded-lg border border-[#e8e5dd] px-3 py-2 text-sm text-gray-600 transition hover:bg-[#f2f3ed] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Next
-                <ChevronRight size={16} />
+                <ChevronRight size={16} className="rtl:rotate-180" />
               </button>
             </div>
           </div>

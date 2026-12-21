@@ -232,12 +232,12 @@ export default function ProductForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-2xl border border-[#e8e5dd] bg-white p-6"
+      className="space-y-6 rounded-2xl border border-[#e8e5dd] bg-white p-4 sm:p-6"
     >
       {displayedError && (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
+          className="break-words rounded-lg bg-red-50 p-3 text-sm text-red-600"
         >
           {displayedError}
         </p>
@@ -260,7 +260,7 @@ export default function ProductForm({
           required
           minLength={2}
           maxLength={120}
-          className="w-full rounded-xl border border-[#e8e5dd] px-4 py-3 text-sm outline-none transition focus:border-[#8b6b3d]"
+          className="w-full rounded-xl border border-[#e8e5dd] px-4 py-3 text-base outline-none sm:text-sm transition focus:border-[#8b6b3d]"
           placeholder="Enter product name"
         />
       </div>
@@ -281,7 +281,7 @@ export default function ProductForm({
           required
           minLength={10}
           rows={5}
-          className="w-full resize-y rounded-xl border border-[#e8e5dd] px-4 py-3 text-sm outline-none transition focus:border-[#8b6b3d]"
+          className="w-full resize-y rounded-xl border border-[#e8e5dd] px-4 py-3 text-base outline-none sm:text-sm transition focus:border-[#8b6b3d]"
           placeholder="Enter product description"
         />
       </div>
@@ -303,7 +303,7 @@ export default function ProductForm({
           required
           min="0.01"
           step="0.01"
-          className="w-full rounded-xl border border-[#e8e5dd] px-4 py-3 text-sm outline-none transition focus:border-[#8b6b3d]"
+          className="w-full rounded-xl border border-[#e8e5dd] px-4 py-3 text-base outline-none sm:text-sm transition focus:border-[#8b6b3d]"
           placeholder="Enter product price"
         />
       </div>
@@ -324,7 +324,7 @@ export default function ProductForm({
             setCategory(event.target.value as ProductCategory)
           }
           required
-          className="w-full rounded-xl border border-[#e8e5dd] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#8b6b3d]"
+          className="w-full rounded-xl border border-[#e8e5dd] bg-white px-4 py-3 text-base outline-none sm:text-sm transition focus:border-[#8b6b3d]"
         >
           <option value="coffee">Coffee</option>
           <option value="matcha">Matcha</option>
@@ -349,7 +349,7 @@ export default function ProductForm({
           required
           min="0"
           step="1"
-          className="w-full rounded-xl border border-[#e8e5dd] px-4 py-3 text-sm outline-none transition focus:border-[#8b6b3d]"
+          className="w-full rounded-xl border border-[#e8e5dd] px-4 py-3 text-base outline-none sm:text-sm transition focus:border-[#8b6b3d]"
           placeholder="Enter stock quantity"
         />
       </div>
@@ -465,7 +465,7 @@ export default function ProductForm({
           multiple
           disabled={busy}
           onChange={handleImagesChange}
-          className="w-full rounded-xl border border-[#e8e5dd] p-3 text-sm"
+          className="w-full min-w-0 max-w-full rounded-xl border border-[#e8e5dd] p-3 text-sm"
         />
 
         <p className="text-xs text-gray-500">
@@ -480,10 +480,10 @@ export default function ProductForm({
       </div>
 
       {/* Actions */}
-      <div className="flex justify-end gap-3 border-t border-[#e8e5dd] pt-6">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#e8e5dd] pt-6 sm:flex-row sm:justify-end">
         <Link
           href="/admin/products"
-          className="rounded-xl border border-[#e8e5dd] px-5 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#e8e5dd] px-5 py-3 text-center text-sm font-medium text-gray-600 transition hover:bg-gray-50 sm:w-auto"
         >
           Cancel
         </Link>
@@ -492,7 +492,7 @@ export default function ProductForm({
           type="submit"
           disabled={busy}
           aria-busy={busy}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#8b6b3d] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#72562f] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#8b6b3d] px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-[#72562f] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {uploading ? (
             <>

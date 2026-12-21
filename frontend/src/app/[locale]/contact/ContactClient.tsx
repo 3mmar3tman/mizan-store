@@ -36,7 +36,7 @@ const FIELD_ORDER: FieldName[] = [
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function fieldClass(hasError: boolean) {
-  return `w-full rounded-xl border bg-background px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground/35 focus:ring-2 ${
+  return `w-full rounded-xl border bg-background px-4 py-3 text-base text-foreground outline-none sm:text-sm transition placeholder:text-foreground/35 focus:ring-2 ${
     hasError
       ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
       : "border-border focus:border-secondary focus:ring-secondary/15"
@@ -354,7 +354,7 @@ export default function ContactClient() {
               <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:w-auto"
                 >
                   <Send size={16} aria-hidden="true" />
                   {t("submit")}
@@ -434,7 +434,7 @@ export default function ContactClient() {
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary/10">
                           <Phone size={15} aria-hidden="true" />
                         </span>
-                        <span dir="ltr">{supportPhone}</span>
+                        <span dir="ltr" className="min-w-0 break-all">{supportPhone}</span>
                       </a>
                     )}
                   </div>
@@ -455,7 +455,7 @@ export default function ContactClient() {
                   className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   {t("browseButton")}
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
                 </Link>
               </div>
             </aside>

@@ -46,6 +46,32 @@ const CONNECT_OPTIONS = Object.freeze({
   socketTimeoutMS: 45_000,
 });
 
+const LOCAL_TIMEOUT_MS = 30_000;
+
+/**
+ * Resolve Mongoose connection options for the current runtime.
+ *
+ * Production and Vercel serverless invocations keep tight 5s/10s timeouts to
+ * fail fast, whereas local development allows 30s so higher-latency remote
+ * Atlas handshakes do not time out prematurely.
+ */
+const resolveConnectOptions = (
+  nodeEnv = process.env.NODE_ENV,
+  vercel = process.env.VERCEL
+) => {
+  const isProduction = nodeEnv === "production" || vercel === "1";
+
+  if (isProduction) {
+    return CONNECT_OPTIONS;
+  }
+
+  return Object.freeze({
+    ...CONNECT_OPTIONS,
+    serverSelectionTimeoutMS: LOCAL_TIMEOUT_MS,
+    connectTimeoutMS: LOCAL_TIMEOUT_MS,
+  });
+};
+
 /**
  * Wait for a connection that is already in the connecting state.
  *
@@ -176,7 +202,7 @@ const openConnection = async ({ closeStale = false } = {}) => {
     }
   }
 
-  return mongoose.connect(process.env.MONGO_URI, CONNECT_OPTIONS);
+  return mongoose.connect(process.env.MONGO_URI, resolveConnectOptions());
 };
 
 /**
@@ -253,6 +279,7 @@ connectDB.redactMongoUri = redactMongoUri;
 connectDB.sanitizeError = sanitizeError;
 connectDB.resetConnectionCache = resetConnectionCache;
 connectDB.CONNECT_OPTIONS = CONNECT_OPTIONS;
+connectDB.resolveConnectOptions = resolveConnectOptions;
 connectDB.CONNECTION_STATES = CONNECTION_STATES;
 
 module.exports = connectDB;

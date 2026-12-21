@@ -118,10 +118,10 @@ export default async function AboutPage({ params }: Props) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
               >
                 {t("shopCta")}
-                <ArrowUpRight size={16} aria-hidden="true" />
+                <ArrowUpRight size={16} aria-hidden="true" className="rtl:-scale-x-100" />
               </Link>
 
               <Link
@@ -129,7 +129,7 @@ export default async function AboutPage({ params }: Props) {
                   pathname: "/products",
                   query: { category: "matcha" },
                 }}
-                className="inline-flex items-center rounded-full border border-border bg-surface px-7 py-3.5 text-sm font-semibold text-primary transition hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border bg-surface px-7 py-3.5 text-sm font-semibold text-primary transition hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
               >
                 {t("matchaCta")}
               </Link>
@@ -275,7 +275,7 @@ export default async function AboutPage({ params }: Props) {
               className="inline-flex items-center gap-2 text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               {t("shopCta")}
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </div>
 
@@ -303,7 +303,7 @@ export default async function AboutPage({ params }: Props) {
 
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-secondary">
                     {t("explore")}
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
                   </span>
                 </Link>
               );
@@ -365,7 +365,7 @@ export default async function AboutPage({ params }: Props) {
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition hover:bg-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
             >
               {t("shopCta")}
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </div>
         </div>
@@ -387,7 +387,7 @@ export default async function AboutPage({ params }: Props) {
             className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
           >
             {t("ctaButton")}
-            <ArrowUpRight size={16} aria-hidden="true" />
+            <ArrowUpRight size={16} aria-hidden="true" className="rtl:-scale-x-100" />
           </Link>
         </div>
       </section>

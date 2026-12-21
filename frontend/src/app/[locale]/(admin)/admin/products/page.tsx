@@ -110,8 +110,8 @@ const stats = [
           </p>
         </div>
 
-        <Link href="/admin/products/new">
-          <button className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#344536] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#263629]">
+        <Link href="/admin/products/new" className="w-full sm:w-auto">
+          <button className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#344536] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#263629]">
             <Plus size={18} />
             Add Product
           </button>
@@ -140,7 +140,7 @@ const stats = [
 
       {/* Products Table */}
       <div className="overflow-hidden rounded-2xl border border-[#e8e5dd] bg-white">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#e8e5dd] p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#e8e5dd] p-5 xl:flex-row xl:items-center">
           <div>
             <h3 className="font-semibold">All Products</h3>
             <p className="mt-1 text-sm text-gray-500">
@@ -148,15 +148,15 @@ const stats = [
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="flex items-center gap-2 rounded-xl border border-[#e8e5dd] px-3 py-2">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-[#e8e5dd] px-3 py-2 sm:w-auto">
               <Search size={17} className="text-gray-400" />
               <input
                 type="text"
                 placeholder="Search products..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-transparent text-sm outline-none sm:w-48"
+                className="w-full min-w-0 bg-transparent text-base outline-none sm:w-48 sm:text-sm"
               />
             </div>
 <select
@@ -166,7 +166,7 @@ const stats = [
       e.target.value as "coffee" | "matcha" | "equipment" | ""
     )
   }
-  className="rounded-xl border border-[#e8e5dd] bg-white px-4 py-2 text-sm text-gray-600 outline-none"
+  className="w-full min-w-0 max-w-full rounded-xl border border-[#e8e5dd] bg-white px-4 py-2 text-base text-gray-600 outline-none sm:w-auto sm:text-sm"
 >
   <option value="">All Categories</option>
   <option value="coffee">Coffee</option>
@@ -185,7 +185,7 @@ const stats = [
         | "price_desc"
     )
   }
-  className="rounded-xl border border-[#e8e5dd] bg-white px-4 py-2 text-sm text-gray-600 outline-none"
+  className="w-full min-w-0 max-w-full rounded-xl border border-[#e8e5dd] bg-white px-4 py-2 text-base text-gray-600 outline-none sm:w-auto sm:text-sm"
 >
   <option value="newest">Newest</option>
   <option value="oldest">Oldest</option>
@@ -195,7 +195,7 @@ const stats = [
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="max-w-full overflow-x-auto">
   {loading ? (
     <div className="py-16 text-center text-gray-500">
       Loading products...
@@ -214,7 +214,7 @@ const stats = [
     </div>
   ) : (
 
-<table className="w-full min-w-700px text-left">
+<table className="w-full min-w-[700px] text-start">
   <thead className="border-b border-[#e8e5dd] bg-[#fafaf8]">
     <tr className="text-sm text-gray-500">
       <th className="p-4">Product</th>
@@ -232,7 +232,7 @@ const stats = [
         key={product._id}
         className="border-b border-[#e8e5dd] text-sm last:border-0"
       >
-        <td className="p-4 font-medium">{product.name}</td>
+        <td className="max-w-56 break-words p-4 font-medium">{product.name}</td>
         <td className="p-4 capitalize">{product.category}</td>
         <td className="p-4">
           {product.price.toLocaleString("en-EG")} EGP

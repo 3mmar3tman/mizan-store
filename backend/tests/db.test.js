@@ -523,3 +523,18 @@ test("maps database connectivity errors to a controlled 503", () => {
     "Database unavailable. Please try again later."
   );
 });
+
+test("uses relaxed connection timeouts locally while keeping fast-fail in production", () => {
+  const localOptions = connectDB.resolveConnectOptions("development", undefined);
+  assert.equal(localOptions.serverSelectionTimeoutMS, 30_000);
+  assert.equal(localOptions.connectTimeoutMS, 30_000);
+  assert.equal(localOptions.bufferCommands, false);
+
+  const prodOptions = connectDB.resolveConnectOptions("production", undefined);
+  assert.equal(prodOptions.serverSelectionTimeoutMS, 5_000);
+  assert.equal(prodOptions.connectTimeoutMS, 10_000);
+
+  const vercelOptions = connectDB.resolveConnectOptions("development", "1");
+  assert.equal(vercelOptions.serverSelectionTimeoutMS, 5_000);
+  assert.equal(vercelOptions.connectTimeoutMS, 10_000);
+});

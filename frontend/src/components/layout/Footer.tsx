@@ -81,7 +81,7 @@ export default function Footer() {
               {storeName}
             </Link>
 
-            <p className="mt-5 max-w-xs text-sm leading-7 text-white/65">
+            <p className="mt-5 max-w-xs break-words text-sm leading-7 text-white/65">
               {description}
             </p>
 
@@ -156,11 +156,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center sm:flex-row sm:text-start">
-          <p className="text-xs text-white/50">
+          <p className="min-w-0 break-words text-xs text-white/50">
             © 2026 {storeName}. {t("copyright")}
           </p>
 
-          <div className="flex items-center gap-3 text-xs text-white/50">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-white/50 sm:justify-end">
             <p>{t("madeFor")}</p>
 
             <span aria-hidden="true" className="text-white/25">

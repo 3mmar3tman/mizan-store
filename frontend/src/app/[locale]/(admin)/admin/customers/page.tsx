@@ -101,14 +101,14 @@ export default function AdminCustomersPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-[#e8e5dd] px-3 py-2">
+          <div className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-[#e8e5dd] px-3 py-2 sm:w-auto">
             <Search size={17} className="text-gray-400" />
             <input
               type="text"
               placeholder="Search by name or email..."
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full bg-transparent text-sm outline-none sm:w-64"
+              className="w-full min-w-0 bg-transparent text-base outline-none sm:w-64 sm:text-sm"
             />
           </div>
         </div>
@@ -133,8 +133,8 @@ export default function AdminCustomersPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left">
+          <div className="max-w-full overflow-x-auto">
+            <table className="w-full min-w-[760px] text-start">
               <thead className="border-b border-[#e8e5dd] bg-[#fafaf8]">
                 <tr className="text-sm text-gray-500">
                   <th className="p-4">Customer</th>
@@ -152,8 +152,8 @@ export default function AdminCustomersPage() {
                     className="border-b border-[#e8e5dd] text-sm last:border-0"
                   >
                     <td className="p-4">
-                      <div className="flex items-center gap-2">
-                        <p className="font-medium">{customer.name}</p>
+                      <div className="flex min-w-0 flex-wrap items-center gap-2">
+                        <p className="break-words font-medium">{customer.name}</p>
                         {customer.isVerified && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-medium text-green-700">
                             <BadgeCheck size={12} />
@@ -161,7 +161,7 @@ export default function AdminCustomersPage() {
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-gray-500">
+                      <p className="break-all text-xs text-gray-500" dir="ltr">
                         {customer.email}
                       </p>
                     </td>
@@ -205,7 +205,7 @@ export default function AdminCustomersPage() {
                 disabled={page <= 1}
                 className="inline-flex items-center gap-1 rounded-lg border border-[#e8e5dd] px-3 py-2 text-sm text-gray-600 transition hover:bg-[#f2f3ed] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={16} className="rtl:rotate-180" />
                 Previous
               </button>
 
@@ -221,7 +221,7 @@ export default function AdminCustomersPage() {
                 className="inline-flex items-center gap-1 rounded-lg border border-[#e8e5dd] px-3 py-2 text-sm text-gray-600 transition hover:bg-[#f2f3ed] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Next
-                <ChevronRight size={16} />
+                <ChevronRight size={16} className="rtl:rotate-180" />
               </button>
             </div>
           </div>

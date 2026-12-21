@@ -71,23 +71,23 @@ export default function ProductCard({ product }: ProductCardProps) {
         )}
 
         <span className="pointer-events-none absolute bottom-4 inset-e-4 flex h-10 w-10 items-center justify-center rounded-full bg-background text-primary opacity-0 shadow-md transition group-hover:opacity-100">
-          <ArrowUpRight size={18} />
+          <ArrowUpRight size={18} className="rtl:-scale-x-100" />
         </span>
       </div>
 
       <div className="p-4 sm:p-5">
         <div className="flex min-h-20 flex-col justify-between gap-2">
-          <h3 className="line-clamp-1 text-base font-semibold text-primary transition group-hover:text-secondary sm:text-lg">
+          <h3 className="line-clamp-1 break-words text-base font-semibold text-primary transition group-hover:text-secondary sm:text-lg">
             {product.name}
           </h3>
 
-          <p className="line-clamp-2 text-xs leading-6 text-foreground/55 sm:text-sm">
+          <p className="line-clamp-2 break-words text-xs leading-6 text-foreground/55 sm:text-sm">
             {product.description}
           </p>
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-2 border-t border-border pt-4">
-          <div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
+          <div className="min-w-0">
             <span className="text-lg font-bold text-primary">
               {formattedPrice}
             </span>
@@ -102,7 +102,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <ArrowUpRight
             size={18}
             aria-hidden="true"
-            className="text-primary/40 transition group-hover:text-secondary"
+            className="shrink-0 text-primary/40 transition group-hover:text-secondary rtl:-scale-x-100"
           />
         </div>
 

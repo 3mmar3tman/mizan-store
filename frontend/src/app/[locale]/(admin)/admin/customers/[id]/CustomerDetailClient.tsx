@@ -74,7 +74,7 @@ export default function CustomerDetailClient() {
           href="/admin/customers"
           className="inline-flex items-center gap-2 text-sm text-[#8b6b3d] hover:underline"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={16} className="rtl:rotate-180" />
           Back to Customers
         </Link>
       </div>
@@ -99,25 +99,25 @@ export default function CustomerDetailClient() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-6">
+    <div className="mx-auto max-w-5xl space-y-8">
       {/* Header */}
       <div>
         <Link
           href="/admin/customers"
           className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#8b6b3d]"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={16} className="rtl:rotate-180" />
           Back to Customers
         </Link>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#344536] text-xl font-semibold text-white">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#344536] text-xl font-semibold text-white">
             {customer.name.charAt(0).toUpperCase()}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold text-gray-900">
+              <h1 className="break-words text-2xl font-bold text-gray-900">
                 {customer.name}
               </h1>
 
@@ -137,14 +137,14 @@ export default function CustomerDetailClient() {
       </div>
 
       {/* Summary */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {summary.map((item) => (
           <div
             key={item.label}
-            className="rounded-2xl border border-[#e8e5dd] bg-white p-6"
+            className="min-w-0 rounded-2xl border border-[#e8e5dd] bg-white p-5 sm:p-6"
           >
             <p className="text-sm text-gray-500">{item.label}</p>
-            <p className="mt-4 text-3xl font-semibold">{item.value}</p>
+            <p className="mt-4 break-words text-3xl font-semibold">{item.value}</p>
           </div>
         ))}
       </div>
@@ -160,7 +160,7 @@ export default function CustomerDetailClient() {
             <Mail size={18} className="mt-0.5 text-[#8b6b3d]" />
             <div>
               <dt className="text-gray-500">Email</dt>
-              <dd className="font-medium">{customer.email}</dd>
+              <dd className="break-all font-medium" dir="ltr">{customer.email}</dd>
             </div>
           </div>
 
@@ -174,7 +174,7 @@ export default function CustomerDetailClient() {
             </div>
           </div>
 
-          <div className="text-xs text-gray-400 sm:col-span-2">
+          <div className="break-all text-xs text-gray-400 sm:col-span-2">
             Customer ID: {customer._id}
           </div>
         </dl>
@@ -203,8 +203,8 @@ export default function CustomerDetailClient() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left">
+          <div className="max-w-full overflow-x-auto">
+            <table className="w-full min-w-[600px] text-start">
               <thead className="border-b border-[#e8e5dd] bg-[#fafaf8]">
                 <tr className="text-sm text-gray-500">
                   <th className="p-4">Order</th>

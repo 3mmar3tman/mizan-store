@@ -11,6 +11,7 @@ import {
   Store,
 } from "lucide-react";
 import AdminAuthGuard from "@/components/admin/AdminAuthGuard";
+import AdminMobileNavigation from "@/components/admin/AdminMobileNavigation";
 import LogoutButton from "@/components/auth/LogoutButton";
 
 type AdminLayoutProps = {
@@ -63,19 +64,22 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <div className="border-t border-[#e8e5dd] p-5">
           <LogoutButton
             redirectTo="/admin/login"
-            className="flex w-full items-center gap-2 text-sm text-gray-500 transition hover:text-[#344536]"
+            className="flex min-h-11 w-full items-center gap-2 text-sm text-gray-500 transition hover:text-[#344536]"
           />
         </div>
       </aside>
 
       <main className="min-h-screen lg:pl-64">
-        <header className="flex h-20 items-center justify-between border-b border-[#e8e5dd] bg-white px-6 lg:px-10">
-          <div>
-            <p className="text-sm text-gray-500">MIZAN Store</p>
-            <h1 className="text-lg font-semibold">Administration</h1>
+        <header className="flex h-20 items-center justify-between gap-3 border-b border-[#e8e5dd] bg-white px-4 sm:px-6 lg:px-10">
+          <div className="flex min-w-0 items-center gap-3">
+            <AdminMobileNavigation />
+            <div className="min-w-0">
+              <p className="text-sm text-gray-500">MIZAN Store</p>
+              <h1 className="text-lg font-semibold">Administration</h1>
+            </div>
           </div>
 
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#344536] text-sm font-semibold text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#344536] text-sm font-semibold text-white">
             A
           </div>
         </header>

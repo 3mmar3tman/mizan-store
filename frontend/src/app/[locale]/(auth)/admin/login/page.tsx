@@ -4,12 +4,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LockKeyhole, Mail, Store } from "lucide-react";
-import { useAuth } from "@/components/auth/AuthProvider";
 import { loginAdmin } from "@/services/auth.service";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const { setUser } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,8 +21,7 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      const data = await loginAdmin(email.trim(), password);
-      setUser(data.user);
+      await loginAdmin(email.trim(), password);
       router.replace("/en/admin/products");
       router.refresh();
     } catch (err) {
@@ -149,7 +146,6 @@ export default function AdminLoginPage() {
             Authorized administrators only
           </p>
         </div>
-
         <p className="mt-6 text-center text-xs text-gray-400">
           © 2026 MIZAN Store. All rights reserved.
         </p>

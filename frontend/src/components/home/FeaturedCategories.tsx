@@ -22,7 +22,7 @@ export default function FeaturedCategories() {
   const t = useTranslations("Categories");
 
   return (
-    <section className="bg-background px-5 py-20 lg:px-8">
+    <section className="bg-background px-5 py-16 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
 
         {/* Section Heading */}
@@ -76,7 +76,7 @@ export default function FeaturedCategories() {
 
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-secondary">
                   {t("explore")}
-                  <span className="transition group-hover:-translate-x-1">
+                  <span aria-hidden="true" className="transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1">
                     →
                   </span>
                 </span>

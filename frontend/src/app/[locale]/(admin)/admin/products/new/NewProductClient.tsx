@@ -35,7 +35,7 @@ export default function NewProductClient() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 p-6">
+    <div className="mx-auto max-w-4xl space-y-8">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -43,7 +43,7 @@ export default function NewProductClient() {
             href="/admin/products"
             className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#8b6b3d]"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={16} className="rtl:rotate-180" />
             Back to Products
           </Link>
 

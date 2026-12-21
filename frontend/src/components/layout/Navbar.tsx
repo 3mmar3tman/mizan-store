@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ShoppingBag } from "lucide-react";
 import {
@@ -18,6 +19,7 @@ export default function Navbar() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const { user, loading: authLoading } = useAuth();
   const { itemCount } = useCart();
   const settings = usePublicSettings();
@@ -50,6 +52,10 @@ export default function Navbar() {
     pathname === "/admin" ||
     (pathname.startsWith("/admin/") && pathname !== "/admin/login");
 
+  useEffect(() => {
+    mobileMenuRef.current?.removeAttribute("open");
+  }, [pathname]);
+
   if (isAdminDashboard) {
     return null;
   }
@@ -64,17 +70,17 @@ export default function Navbar() {
       </div>
 
       {/* Main Navbar */}
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4 lg:gap-6 lg:px-8">
         {/* Logo */}
         <Link
           href="/"
-          className="max-w-[11rem] truncate text-2xl font-bold tracking-[0.2em] text-primary sm:max-w-none"
+          className="min-w-0 max-w-[9rem] truncate text-xl font-bold tracking-[0.2em] text-primary min-[390px]:max-w-[11rem] sm:text-2xl lg:max-w-[14rem] xl:max-w-none"
         >
           {storeName}<span className="text-secondary">.</span>
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -94,7 +100,7 @@ export default function Navbar() {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-1.5 min-[390px]:gap-2 sm:gap-4">
           {/* Language Switcher */}
           <button
             type="button"
@@ -104,7 +110,7 @@ export default function Navbar() {
                 ? "Switch to Arabic"
                 : "Switch to English"
             }
-            className="rounded-full border border-border px-3 py-2 text-xs font-bold text-primary transition hover:border-secondary hover:text-secondary"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3 py-2 text-xs font-bold text-primary transition hover:border-secondary hover:text-secondary"
           >
             {locale === "en" ? "AR" : "EN"}
           </button>
@@ -113,7 +119,7 @@ export default function Navbar() {
           <Link
             href="/cart"
             aria-label={`${t("cart")} (${itemCount})`}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium text-primary transition hover:border-secondary hover:text-secondary"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-2.5 py-2 text-sm font-medium text-primary transition hover:border-secondary hover:text-secondary sm:px-3"
           >
             <ShoppingBag size={17} />
             <span className="hidden sm:inline">{t("cart")}</span>
@@ -123,12 +129,15 @@ export default function Navbar() {
           </Link>
 
           {/* Mobile Menu */}
-          <details className="relative lg:hidden">
-            <summary className="list-none cursor-pointer text-2xl text-primary">
+          <details ref={mobileMenuRef} className="relative lg:hidden">
+            <summary
+              aria-label={locale === "ar" ? "فتح قائمة التنقل" : "Open navigation menu"}
+              className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full text-2xl text-primary transition hover:bg-muted"
+            >
               ☰
             </summary>
 
-            <div className="absolute end-0 top-12 flex w-52 flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-lg">
+            <div className="absolute end-0 top-12 flex max-h-[calc(100dvh-8rem)] w-52 max-w-[calc(100vw-2.5rem)] flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl border border-border bg-surface p-5 shadow-lg">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}

@@ -94,7 +94,7 @@ export default function ProductsFilters({
                 updateFilter("search", event.target.value)
               }
               placeholder="Search..."
-              className="w-full bg-transparent text-sm text-primary outline-none placeholder:text-foreground/40"
+              className="w-full bg-transparent text-base text-primary sm:text-sm outline-none placeholder:text-foreground/40"
             />
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function ProductsFilters({
                 event.target.value as ProductCategory | ""
               )
             }
-            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-primary outline-none focus:border-secondary"
+            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-base text-primary sm:text-sm outline-none focus:border-secondary"
           >
             <option value="">All Categories</option>
             <option value="coffee">Coffee</option>
@@ -144,7 +144,7 @@ export default function ProductsFilters({
               updateFilter("minPrice", event.target.value)
             }
             placeholder="Min"
-            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-primary outline-none focus:border-secondary"
+            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-base text-primary sm:text-sm outline-none focus:border-secondary"
           />
         </div>
 
@@ -166,7 +166,7 @@ export default function ProductsFilters({
               updateFilter("maxPrice", event.target.value)
             }
             placeholder="Max"
-            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-primary outline-none focus:border-secondary"
+            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-base text-primary sm:text-sm outline-none focus:border-secondary"
           />
         </div>
 
@@ -185,7 +185,7 @@ export default function ProductsFilters({
             onChange={(event) =>
               updateFilter("sort", event.target.value as ProductSort)
             }
-            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-primary outline-none focus:border-secondary"
+            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-base text-primary sm:text-sm outline-none focus:border-secondary"
           >
             <option value="newest">Newest Arrivals</option>
             <option value="oldest">Oldest</option>

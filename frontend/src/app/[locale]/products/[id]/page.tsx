@@ -79,7 +79,7 @@ function ProductState({
 }) {
   return (
     <main className="min-h-screen bg-background px-5 py-20">
-      <div className="mx-auto max-w-xl rounded-3xl border border-border bg-surface p-10 text-center">
+      <div className="mx-auto max-w-xl rounded-3xl border border-border bg-surface p-6 text-center sm:p-10">
         <h1 className="text-2xl font-semibold text-primary">{title}</h1>
 
         <p className="mt-3 text-sm leading-7 text-foreground/60">

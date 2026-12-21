@@ -101,7 +101,7 @@ export default function OrderDetailClient() {
           href="/admin/orders"
           className="inline-flex items-center gap-2 text-sm text-[#8b6b3d] hover:underline"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={16} className="rtl:rotate-180" />
           Back to Orders
         </Link>
       </div>
@@ -117,14 +117,14 @@ export default function OrderDetailClient() {
   );
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-6">
+    <div className="mx-auto max-w-5xl space-y-8">
       {/* Header */}
       <div>
         <Link
           href="/admin/orders"
           className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#8b6b3d]"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={16} className="rtl:rotate-180" />
           Back to Orders
         </Link>
 
@@ -148,7 +148,7 @@ export default function OrderDetailClient() {
 
       {/* Customer and shipping */}
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="rounded-2xl border border-[#e8e5dd] bg-white p-6">
+        <section className="min-w-0 rounded-2xl border border-[#e8e5dd] bg-white p-4 sm:p-6">
           <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
             <User size={18} className="text-[#8b6b3d]" />
             Customer
@@ -158,18 +158,18 @@ export default function OrderDetailClient() {
             <p className="font-medium">
               {order.user?.name ?? "Unknown customer"}
             </p>
-            <p className="text-gray-500">
+            <p className="break-all text-gray-500" dir="ltr">
               {order.user?.email ?? "No email available"}
             </p>
             {order.user?._id && (
-              <p className="text-xs text-gray-400">
+              <p className="break-all text-xs text-gray-400">
                 Customer ID: {order.user._id}
               </p>
             )}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#e8e5dd] bg-white p-6">
+        <section className="min-w-0 rounded-2xl border border-[#e8e5dd] bg-white p-4 sm:p-6">
           <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
             <MapPin size={18} className="text-[#8b6b3d]" />
             Shipping address
@@ -195,14 +195,14 @@ export default function OrderDetailClient() {
           Items
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left">
+        <div className="max-w-full overflow-x-auto">
+          <table className="w-full min-w-[600px] text-start">
             <thead className="border-b border-[#e8e5dd] bg-[#fafaf8]">
               <tr className="text-sm text-gray-500">
                 <th className="p-4">Product</th>
                 <th className="p-4">Unit price</th>
                 <th className="p-4">Quantity</th>
-                <th className="p-4 text-right">Line total</th>
+                <th className="p-4 text-end">Line total</th>
               </tr>
             </thead>
 
@@ -219,7 +219,7 @@ export default function OrderDetailClient() {
                   <td className="p-4 text-gray-600">
                     {item.quantity}
                   </td>
-                  <td className="p-4 text-right font-medium">
+                  <td className="p-4 text-end font-medium">
                     {formatOrderCurrency(item.price * item.quantity)}
                   </td>
                 </tr>
@@ -231,7 +231,7 @@ export default function OrderDetailClient() {
 
       {/* Summary and status actions */}
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="rounded-2xl border border-[#e8e5dd] bg-white p-6">
+        <section className="min-w-0 rounded-2xl border border-[#e8e5dd] bg-white p-4 sm:p-6">
           <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
             <CreditCard size={18} className="text-[#8b6b3d]" />
             Payment summary
@@ -262,7 +262,7 @@ export default function OrderDetailClient() {
           </dl>
         </section>
 
-        <section className="rounded-2xl border border-[#e8e5dd] bg-white p-6">
+        <section className="min-w-0 rounded-2xl border border-[#e8e5dd] bg-white p-4 sm:p-6">
           <p className="text-sm font-semibold text-gray-900">
             Update status
           </p>

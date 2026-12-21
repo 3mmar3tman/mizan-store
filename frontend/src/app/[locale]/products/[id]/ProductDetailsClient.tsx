@@ -50,7 +50,7 @@ export default function ProductDetailsClient({
           {isArabic ? "العودة إلى المنتجات" : "Back to Products"}
         </Link>
 
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Gallery */}
           <div className="space-y-4">
             <div className="relative aspect-square overflow-hidden rounded-3xl border border-border bg-muted">
@@ -109,16 +109,16 @@ export default function ProductDetailsClient({
           </div>
 
           {/* Details */}
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <span className="w-fit rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-primary">
               {categoryLabels[product.category] || product.category}
             </span>
 
-            <h1 className="mt-4 text-3xl font-semibold leading-tight text-primary sm:text-4xl">
+            <h1 className="mt-4 break-words text-3xl font-semibold leading-tight text-primary sm:text-4xl">
               {product.name}
             </h1>
 
-            <p className="mt-4 text-2xl font-bold text-primary">
+            <p className="mt-4 break-words text-2xl font-bold text-primary">
               {formattedPrice}
             </p>
 
@@ -146,7 +146,7 @@ export default function ProductDetailsClient({
                 {isArabic ? "الوصف" : "Description"}
               </h2>
 
-              <p className="mt-3 whitespace-pre-line text-sm leading-7 text-foreground/70 sm:text-base">
+              <p className="mt-3 whitespace-pre-line break-words text-sm leading-7 text-foreground/70 sm:text-base">
                 {product.description}
               </p>
             </div>
@@ -166,7 +166,7 @@ export default function ProductDetailsClient({
                       }
                       disabled={quantity <= 1}
                       aria-label={isArabic ? "تقليل الكمية" : "Decrease quantity"}
-                      className="flex h-10 w-10 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Minus size={16} />
                     </button>
@@ -184,7 +184,7 @@ export default function ProductDetailsClient({
                       }
                       disabled={quantity >= product.stock}
                       aria-label={isArabic ? "زيادة الكمية" : "Increase quantity"}
-                      className="flex h-10 w-10 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Plus size={16} />
                     </button>

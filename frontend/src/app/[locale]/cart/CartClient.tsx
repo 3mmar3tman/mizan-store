@@ -85,7 +85,7 @@ export default function CartClient() {
     <main className="min-h-screen bg-background px-5 py-10 sm:py-14">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-secondary">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-secondary rtl:tracking-normal">
             {isArabic ? "ميزان" : "MIZAN"}
           </p>
 
@@ -150,8 +150,8 @@ export default function CartClient() {
             }
           />
         ) : (
-          <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
-            <section className="space-y-4">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <section className="min-w-0 space-y-4">
               {actionError && (
                 <p
                   role="alert"
@@ -178,7 +178,7 @@ export default function CartClient() {
                     key={product._id}
                     className="rounded-2xl border border-border bg-surface p-4 sm:p-5"
                   >
-                    <div className="flex gap-4">
+                    <div className="flex flex-col gap-4 sm:flex-row">
                       <Link
                         href={`/products/${product._id}`}
                         className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-muted"
@@ -220,7 +220,7 @@ export default function CartClient() {
                           )}
                         </div>
 
-                        <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
+                        <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap sm:flex-col sm:items-end sm:gap-4">
                           <div className="flex items-center rounded-full border border-border">
                             <button
                               type="button"
@@ -237,7 +237,7 @@ export default function CartClient() {
                                   ? "تقليل الكمية"
                                   : "Decrease quantity"
                               }
-                              className="flex h-9 w-9 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                              className="flex h-11 w-11 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               <Minus size={15} />
                             </button>
@@ -259,13 +259,13 @@ export default function CartClient() {
                               aria-label={
                                 isArabic ? "زيادة الكمية" : "Increase quantity"
                               }
-                              className="flex h-9 w-9 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                              className="flex h-11 w-11 items-center justify-center rounded-full text-primary transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               <Plus size={15} />
                             </button>
                           </div>
 
-                          <div className="flex items-center gap-3">
+                          <div className="flex flex-wrap items-center gap-3">
                             <span className="text-sm font-semibold text-primary">
                               {formatPrice(product.price * item.quantity)}
                             </span>
@@ -277,7 +277,7 @@ export default function CartClient() {
                               aria-label={
                                 isArabic ? "إزالة المنتج" : "Remove product"
                               }
-                              className="flex h-9 w-9 items-center justify-center rounded-full text-foreground/45 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                              className="flex h-11 w-11 items-center justify-center rounded-full text-foreground/45 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               <Trash2 size={16} />
                             </button>
@@ -290,13 +290,13 @@ export default function CartClient() {
               })}
             </section>
 
-            <aside className="rounded-2xl border border-border bg-surface p-6 lg:sticky lg:top-28">
+            <aside className="min-w-0 rounded-2xl border border-border bg-surface p-6 lg:sticky lg:top-28">
               <h2 className="text-lg font-semibold text-primary">
                 {isArabic ? "ملخص الطلب" : "Order Summary"}
               </h2>
 
               <dl className="mt-5 space-y-3 text-sm">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <dt className="text-foreground/60">
                     {isArabic ? "المجموع الفرعي" : "Subtotal"}
                   </dt>
@@ -305,7 +305,7 @@ export default function CartClient() {
                   </dd>
                 </div>
 
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <dt className="text-foreground/60">
                     {isArabic ? "التوصيل" : "Delivery"}
                   </dt>

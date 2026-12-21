@@ -7,7 +7,7 @@ export default function AboutSection() {
   const t = useTranslations("About");
 
   return (
-    <section className="bg-background px-5 py-20 lg:px-8">
+    <section className="bg-background px-5 py-16 sm:py-20 lg:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         <div className="relative mx-auto w-full max-w-xl">
           <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
@@ -20,7 +20,7 @@ export default function AboutSection() {
             />
           </div>
 
-          <div className="absolute -bottom-5 -right-3 rounded-2xl bg-secondary px-6 py-5 text-white shadow-lg sm:-right-5">
+          <div className="absolute -bottom-5 -end-3 rounded-2xl bg-secondary px-6 py-5 text-white shadow-lg sm:-end-5">
             <p className="text-3xl font-bold">MIZAN</p>
             <p className="mt-1 text-xs tracking-wider">
               {t("subtitle")}

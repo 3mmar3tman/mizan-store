@@ -6,7 +6,7 @@ export default function FeaturedProducts() {
   const t = useTranslations("FeaturedProducts");
 
   return (
-    <section className="bg-surface px-5 py-20 lg:px-8">
+    <section className="bg-surface px-5 py-16 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -27,7 +27,7 @@ export default function FeaturedProducts() {
             href="/products"
             className="text-sm font-semibold text-secondary transition hover:text-primary"
           >
-            {t("viewAll")} →
+            {t("viewAll")} <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
           </Link>
         </div>
 

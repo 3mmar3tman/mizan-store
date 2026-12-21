@@ -313,7 +313,7 @@ function TextField({
           name={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`w-full rounded-xl border bg-background py-3 ps-11 pe-4 text-sm text-foreground outline-none transition focus:ring-2 ${
+          className={`w-full rounded-xl border bg-background py-3 ps-11 pe-4 text-base text-foreground outline-none sm:text-sm transition focus:ring-2 ${
             error
               ? "border-red-300 focus:border-red-400 focus:ring-red-100"
               : "border-border focus:border-secondary focus:ring-secondary/15"
@@ -374,7 +374,7 @@ function PasswordField({
           type={visible ? "text" : "password"}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`w-full rounded-xl border bg-background py-3 ps-11 pe-12 text-sm text-foreground outline-none transition focus:ring-2 ${
+          className={`w-full rounded-xl border bg-background py-3 ps-11 pe-12 text-base text-foreground outline-none sm:text-sm transition focus:ring-2 ${
             error
               ? "border-red-300 focus:border-red-400 focus:ring-red-100"
               : "border-border focus:border-secondary focus:ring-secondary/15"
@@ -386,7 +386,7 @@ function PasswordField({
           type="button"
           onClick={onToggle}
           aria-label={visible ? hideLabel : showLabel}
-          className="absolute end-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-foreground/40 transition hover:text-primary"
+          className="absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-foreground/40 transition hover:bg-muted hover:text-primary"
         >
           {visible ? <EyeOff size={18} /> : <Eye size={18} />}
         </button>

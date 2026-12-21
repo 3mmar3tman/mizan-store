@@ -196,7 +196,7 @@ export default function AdminOverviewPage() {
           return (
             <div
               key={card.title}
-              className="rounded-2xl border border-[#e8e5dd] bg-white p-5"
+              className="min-w-0 rounded-2xl border border-[#e8e5dd] bg-white p-5"
             >
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-gray-500">
@@ -208,7 +208,7 @@ export default function AdminOverviewPage() {
                 </div>
               </div>
 
-              <h2 className="mt-4 text-2xl font-bold text-[#25251f]">
+              <h2 className="mt-4 break-words text-2xl font-bold text-[#25251f]">
                 {card.value}
               </h2>
 
@@ -223,7 +223,7 @@ export default function AdminOverviewPage() {
       {/* Stock Alerts */}
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex items-center gap-4 rounded-2xl border border-amber-100 bg-amber-50 p-5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-amber-600">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-amber-600">
             <AlertTriangle size={22} />
           </div>
 
@@ -238,7 +238,7 @@ export default function AdminOverviewPage() {
         </div>
 
         <div className="flex items-center gap-4 rounded-2xl border border-red-100 bg-red-50 p-5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-red-600">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-red-600">
             <Package size={22} />
           </div>
 
@@ -254,7 +254,7 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Weekly Revenue */}
-      <section className="rounded-2xl border border-[#e8e5dd] bg-white p-6">
+      <section className="min-w-0 rounded-2xl border border-[#e8e5dd] bg-white p-4 sm:p-6">
         <div className="mb-8">
           <h2 className="text-lg font-bold text-[#25251f]">
             Weekly Revenue
@@ -264,36 +264,41 @@ export default function AdminOverviewPage() {
           </p>
         </div>
 
-        <div className="flex h-56 items-end justify-between gap-3">
-          {chartData.map((item) => (
-            <div
-              key={item.label}
-              className="flex h-full flex-1 flex-col items-center justify-end gap-3"
-            >
-              <span className="text-center text-xs text-gray-500">
-                {item.revenue > 0
-                  ? formatCurrency(item.revenue)
-                  : "—"}
-              </span>
-
-              <div className="flex h-36 w-full items-end justify-center">
-                <div
+        <div className="max-w-full overflow-x-auto">
+          <div className="flex h-56 min-w-[560px] items-end justify-between gap-3">
+            {chartData.map((item) => (
+              <div
+                key={item.label}
+                className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-3"
+              >
+                <span
                   title={formatCurrency(item.revenue)}
-                  className="w-full max-w-12 rounded-t-lg bg-[#344536] transition-all"
-                  style={{
-                    height: `${Math.max(
-                      (item.revenue / maxRevenue) * 100,
-                      item.revenue > 0 ? 5 : 0
-                    )}%`,
-                  }}
-                />
-              </div>
+                  className="w-full truncate text-center text-xs text-gray-500"
+                >
+                  {item.revenue > 0
+                    ? formatCurrency(item.revenue)
+                    : "—"}
+                </span>
 
-              <span className="text-xs font-medium text-gray-500">
-                {item.label}
-              </span>
-            </div>
-          ))}
+                <div className="flex h-36 w-full items-end justify-center">
+                  <div
+                    title={formatCurrency(item.revenue)}
+                    className="w-full max-w-12 rounded-t-lg bg-[#344536] transition-all"
+                    style={{
+                      height: `${Math.max(
+                        (item.revenue / maxRevenue) * 100,
+                        item.revenue > 0 ? 5 : 0
+                      )}%`,
+                    }}
+                  />
+                </div>
+
+                <span className="text-xs font-medium text-gray-500">
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -313,8 +318,8 @@ export default function AdminOverviewPage() {
             No orders found.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-650 text-left">
+          <div className="max-w-full overflow-x-auto">
+            <table className="w-full min-w-[650px] text-start">
               <thead className="bg-[#faf9f6] text-xs uppercase text-gray-500">
                 <tr>
                   <th className="px-6 py-4 font-semibold">Order</th>
@@ -333,10 +338,10 @@ export default function AdminOverviewPage() {
                     </td>
 
                     <td className="px-6 py-4">
-                      <p className="text-sm font-medium text-[#25251f]">
+                      <p className="break-words text-sm font-medium text-[#25251f]">
                         {order.user?.name ?? "Unknown customer"}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="break-all text-xs text-gray-500" dir="ltr">
                         {order.user?.email ?? "—"}
                       </p>
                     </td>

@@ -95,7 +95,7 @@ export default function AddToCartButton({
         type="button"
         onClick={handleAddToCart}
         disabled={isOutOfStock || status === "loading"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-secondary disabled:cursor-not-allowed disabled:bg-foreground/25"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-secondary disabled:cursor-not-allowed disabled:bg-foreground/25 sm:px-6"
       >
         {isOutOfStock ? (
           <ShoppingBag size={17} />

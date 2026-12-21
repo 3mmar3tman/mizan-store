@@ -78,7 +78,7 @@ function fieldId(field: FieldName) {
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#25251f] outline-none transition placeholder:text-gray-400 focus:ring-2 ${
+  return `w-full rounded-xl border bg-white px-4 py-3 text-base text-[#25251f] outline-none sm:text-sm transition placeholder:text-gray-400 focus:ring-2 ${
     hasError
       ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
       : "border-[#e8e5dd] focus:border-[#344536] focus:ring-[#344536]/15"
@@ -443,7 +443,7 @@ export default function AdminSettingsPage() {
             noValidate
             aria-busy={saving}
             onSubmit={handleSubmit}
-            className="space-y-6"
+            className="min-w-0 space-y-6"
           >
             {saveError && (
               <div
@@ -517,6 +517,7 @@ export default function AdminSettingsPage() {
                     <textarea
                       id={fieldId("descriptionEn")}
                       name="descriptionEn"
+                      dir="ltr"
                       rows={4}
                       maxLength={600}
                       placeholder={t("descriptionPlaceholder")}
@@ -706,7 +707,7 @@ export default function AdminSettingsPage() {
             </div>
           </form>
 
-          <aside className="space-y-6">
+          <aside className="min-w-0 space-y-6">
             <section className="overflow-hidden rounded-2xl border border-[#e8e5dd] bg-white">
               <SectionHeader
                 icon={<UserRound size={19} aria-hidden="true" />}
@@ -836,7 +837,7 @@ function SectionHeader({
         {icon}
       </span>
 
-      <div>
+      <div className="min-w-0">
         <h3 className="font-semibold">{title}</h3>
 
         <p className="mt-1 text-sm leading-6 text-gray-500">
@@ -917,7 +918,7 @@ function AccountRow({
 
       <dd
         className={`mt-1 text-sm text-[#25251f] ${
-          breakAll ? "break-all" : ""
+          breakAll ? "break-all" : "break-words"
         }`}
       >
         {value}
