@@ -34,11 +34,17 @@ The project is organized as two independent applications in one repository:
 
 ## Screenshots
 
-The screenshots below were captured from the running application. All image files are stored in `docs/screenshots/`.
+The screenshots below were captured from the running application. All image files are stored in `docs/screenshots/`. The authentication-aware navigation views reflect the current behavior; earlier screenshots are preserved as historical references.
 
-### Storefront
+### Public Store
 
-#### Home
+The public Navbar and Footer remain visible on storefront pages. For guests, their navigation links include **Sign In** and **Register**.
+
+#### Guest — Desktop
+
+![MIZAN public store for a guest on desktop, with Sign In and Register in the Navbar and Footer](docs/screenshots/public-store-guest-desktop.png)
+
+#### Home — Previous Capture
 
 ![MIZAN storefront home page with hero banner, collections, and featured products](docs/screenshots/home-page.png)
 
@@ -64,6 +70,12 @@ The screenshots below were captured from the running application. All image file
 
 ### Customer Authentication
 
+After customer login, **Logout** replaces **Sign In** and **Register** in the public navigation. The standard public Navbar and Footer remain visible.
+
+#### Authenticated Customer — Desktop
+
+![MIZAN public store for an authenticated customer on desktop, with Logout in the Navbar and Footer](docs/screenshots/public-store-customer-desktop.png)
+
 #### Sign In
 
 ![MIZAN customer login page](docs/screenshots/login-page.png)
@@ -74,7 +86,13 @@ The screenshots below were captured from the running application. All image file
 
 ### Admin Dashboard
 
-#### Dashboard Overview
+Protected admin pages use a dedicated layout without the public Navbar or Footer. On desktop, the admin sidebar contains the management links and a **Logout** action at the bottom.
+
+#### Updated Dashboard — Desktop
+
+![MIZAN admin dashboard on desktop with no public Navbar or Footer, and Logout at the bottom of the admin sidebar](docs/screenshots/admin-dashboard-desktop.png)
+
+#### Dashboard Overview — Before Navigation Update
 
 ![MIZAN admin dashboard with store statistics, revenue, and recent orders](docs/screenshots/admin-dashboard.png)
 
@@ -100,6 +118,22 @@ The screenshots below were captured from the running application. All image file
 
 ![MIZAN admin store settings form for store details, support contacts, and stock threshold](docs/screenshots/admin-settings.png)
 
+### Responsive Mobile Views
+
+On mobile, the public navigation collapses into a menu while retaining the appropriate authentication action and public Footer. The admin dashboard replaces its desktop sidebar with a responsive navigation drawer that includes **Logout**.
+
+#### Public Store — Guest
+
+![MIZAN mobile public store for a guest, with Sign In and Register in the open navigation menu and the public Footer](docs/screenshots/public-store-guest-mobile.png)
+
+#### Public Store — Authenticated Customer
+
+![MIZAN mobile public store for an authenticated customer, with Logout in the open navigation menu and the public Footer](docs/screenshots/public-store-customer-mobile.png)
+
+#### Admin Dashboard — Navigation Drawer
+
+![MIZAN mobile admin dashboard with the responsive navigation drawer open and Logout at the bottom](docs/screenshots/admin-dashboard-mobile.png)
+
 The image files in `frontend/public/` are hero and category artwork used by the storefront, not documentation screenshots.
 
 ## Features
@@ -111,6 +145,7 @@ The image files in `frontend/public/` are hero and category artwork used by the 
   - New accounts are always created with the `customer` role.
   - Duplicate emails are rejected with a clear error.
   - Registration does not automatically sign the user in; the user is directed to sign in afterward.
+  - The public Navbar and Footer show Sign In and Register to guests, and replace them with Logout for authenticated customers.
 - **Product browsing** with a paginated catalog and dedicated product detail pages.
 - **Product filtering and sorting** by search term, category (`coffee`, `matcha`, `equipment`), minimum/maximum price, and sort order (`newest`, `oldest`, `price_asc`, `price_desc`).
 - **Persistent shopping cart** for authenticated customers.
@@ -132,6 +167,7 @@ The image files in `frontend/public/` are hero and category artwork used by the 
   - Admin login at `/admin/login` verifies the credentials and requires the `admin` role.
   - Admin pages are wrapped by a client-side authorization guard that redirects non-admins to the admin login.
   - Every admin API route is also protected and role-checked on the server.
+  - The dedicated admin layout hides the public Navbar and Footer, with a desktop sidebar and responsive mobile drawer that both provide Logout.
 - **Dashboard statistics and low-stock monitoring.**
   - Total active products, low-stock products, and out-of-stock products.
   - Total, pending, delivered, and cancelled orders.
@@ -455,7 +491,6 @@ On the frontend, the admin layout wraps dashboard pages in `AdminAuthGuard`, whi
 - No email verification flow is implemented, although the `User` model includes an `isVerified` field.
 - No password reset or "forgot password" flow.
 - No refresh-token rotation or OAuth providers.
-- There is no storefront logout button wired to the logout endpoint yet.
 
 ## Localization
 
@@ -540,7 +575,6 @@ At the time of writing:
 These are not currently implemented:
 
 - Customer order-history and profile pages in the storefront (the backend already exposes the customer's orders).
-- Storefront logout control.
 - Email verification and password reset flows.
 - Online payment gateway integration (the current checkout supports Cash on Delivery only).
 - Product reviews and ratings.
